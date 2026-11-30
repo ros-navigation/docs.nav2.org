@@ -3,6 +3,7 @@
 Invokes the ComputeCoveragePath ROS 2 action server, which is implemented by the [opennav_coverage](https://github.com/open-navigation/opennav_coverage) server module.
 The server address can be remapped using the `server_name` input port.
 This server can take in both cartesian and GPS coordinates and is implemented using the `Fields2Cover` library.
+See [Using the Coverage Server][using-coverage-server] for how the request fields behave.
 
 ## Input Ports
 

@@ -6,6 +6,7 @@ The Coverage Server in `opennav_coverage` implements the server for handling the
 It can also compute coverage route and plans using a precomputed set of rows using the `opennav_row_coverage` server.
 It is within the `opennav_coverage` project, not within Nav2 directly, but is planned for a longer-term integration once a few key features are available in Fields2Cover. If you wish to contribute to this effort, please let a maintainer know!
 Besides the basic stages, it can decompose fields with voids or concave shapes into cells and order swaths with a TSP solver from a start pose.
+See [Using the Coverage Server][using-coverage-server] for a walkthrough of these features.
 
 !!! note
 
