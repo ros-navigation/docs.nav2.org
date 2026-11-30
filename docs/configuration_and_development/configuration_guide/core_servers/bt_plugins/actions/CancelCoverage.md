@@ -2,10 +2,22 @@
 
 Used to cancel the goals given to the complete coverage action server. The server address can be remapped using the `server_name` input port.
 
-{{ render_bt_node_ports(page.title) }}
+## Input Ports
+
+### **`server_name`**
+
+Type: `string` Default: `N/A`
+
+:   Action server name to cancel the coverage server. If not specified, `compute_coverage_path` is used.
+
+### **`server_timeout`**
+
+Type: `chrono::milliseconds` Default: `N/A`
+
+:   Action server timeout (ms). If not provided, uses the BT Navigator's `default_server_timeout` parameter value.
 
 ## Example
 
-{% set bt_hpp_file_path = opennav_cov_bt_plugins_hpp_path + "/cancel_complete_coverage_path.hpp" %}
-
-{{ render_bt_node_example(bt_hpp_file_path) }}
+```xml
+<CancelCoverage server_timeout="10"/>
+```
