@@ -45,18 +45,6 @@ Type: `double` Default: `2.0`
 
 :   The robot's maximum linear curvature change for computing paths connecting route swaths (1/m^2)
 
-### **`cruise_velocity`**
-
-Type: `double` Default: `1.0`
-
-:   The robot's speed on the swaths and on straight connections, in m/s. It sets the path's `velocities` and `task_time`.
-
-### **`turn_velocity`**
-
-Type: `double` Default: `0.0`
-
-:   The robot's speed in turns, in m/s. 0 or less uses `cruise_velocity`. Set it at startup: Fields2Cover caches planned turns without their speed, so a change while the server runs can leave some turns at the old speed, in requests that use the default path mode. This is a known Fields2Cover issue and is on the list to fix. The same applies to `cruise_velocity` when `turn_velocity` is 0 or less.
-
 ### **`default_allow_overlap`**
 
 Type: `bool` Default: `false`
@@ -212,7 +200,6 @@ coverage_server:
     operation_width: 2.5
     min_turning_radius: 0.4
     linear_curv_change: 2.0
-    cruise_velocity: 0.8
     default_allow_overlap: true
     default_headland_width: 0.5
     default_path_continuity_type: "CONTINUOUS"

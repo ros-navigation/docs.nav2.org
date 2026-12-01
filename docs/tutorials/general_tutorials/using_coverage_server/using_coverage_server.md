@@ -17,7 +17,7 @@ The server is built on [Fields2Cover](https://github.com/Fields2Cover/Fields2Cov
   <figcaption>The stages on an L-shaped field with a pond: the headland, the cells of a decomposition, the swaths of each cell, the route order from dark to light, and the final path.</figcaption>
 </figure>
 
-The result contains a `nav_msgs/Path` that a controller can follow directly, and the same plan split into swaths and turns, for example to lower a tool on the swaths and raise it in the turns.
+The result contains a `nav_msgs/Path` that a controller can follow directly, and the same plan split into swaths and turns.
 
 <figure markdown="span">
   ![Coverage path of a rectangular field](assets/coverage_basic.png){ width="700px" }
@@ -49,13 +49,11 @@ Rolling has no Fields2Cover 2.1.1 binary yet, so on `main` it is built from sour
 
 Not every feature in this tutorial is on every branch:
 
-| Feature                                                        | `main` | `lyrical`   | `jazzy-v2`, `humble-v2` |
-|----------------------------------------------------------------|--------|-------------|-------------------------|
-| Decomposition with `TSP` routes                                | Yes    | Yes         | Yes                     |
-| Decomposition with `BOUSTROPHEDON`, `SNAKE` or `SPIRAL` routes | Yes    | Yes         | Coming soon             |
-| `TSP` routes and the start pose                                | Yes    | Yes         | Yes                     |
-| Connections along the headland with rounded corners            | Yes    | Yes         | Yes                     |
-| Robot speeds, `section_types` and travel reported as turns     | Yes    | Yes         | Yes                     |
+| Feature                                                        | `main` | `lyrical` | `jazzy-v2`, `humble-v2` |
+|----------------------------------------------------------------|--------|-----------|-------------------------|
+| Decomposition with `TSP` routes                                | Yes    | Yes       | Yes                     |
+| Decomposition with `BOUSTROPHEDON`, `SNAKE` or `SPIRAL` routes | Yes    | Yes       | Coming soon             |
+| `TSP` routes and the start pose                                | Yes    | Yes       | Yes                     |
 
 The `humble`, `iron`, `jazzy` and `kilted` branches use Fields2Cover 1.2.1 and have none of these features.
 The released Fields2Cover binaries are 2.1.1 now, so these branches need Fields2Cover 1.2.1 built from source.
@@ -74,8 +72,6 @@ coverage_server:
     operation_width: 0.7
     min_turning_radius: 0.35
     linear_curv_change: 200.0
-    cruise_velocity: 0.5
-    turn_velocity: 0.3
     default_headland_type: "CONSTANT"
     default_headland_width: 1.0
     default_swath_type: "NUMBER"
@@ -88,15 +84,7 @@ coverage_server:
 
 `operation_width` sets the distance between the swaths, and `min_turning_radius` and `linear_curv_change` shape the turns.
 `linear_curv_change` only affects `CONTINUOUS` turns and limits how fast their curvature may change, in 1/m²; the high value here makes the curvature transitions very short, so the turns stay close to plain Dubins turns.
-`cruise_velocity` is the robot's speed on the swaths and on the straight connections along the headland, and `turn_velocity` its speed in the curves, in m/s.
 The `default_` parameters are the settings used for every stage the request does not configure itself.
-
-!!! note
-
-    Fields2Cover caches the turns it plans and does not take the turn speed or the sampling distance into account.
-    Changing `cruise_velocity`, `turn_velocity` or `default_turn_point_distance` while the server runs can leave some turns at the old speed or spacing, so set them at startup.
-    This affects the requests that use the server's default path mode.
-    This is a known Fields2Cover issue and is on the list to fix.
 
 The Coverage Server is a lifecycle node like the other Nav2 servers.
 Add it to your launch file and to the `node_names` of a lifecycle manager, or load it into the Nav2 container as the `opennav_coverage_demo` package does:
@@ -218,22 +206,15 @@ ros2 action send_goal /compute_coverage_path opennav_coverage_msgs/action/Comput
 The result contains:
 
 - `nav_path`: the whole plan as a `nav_msgs/Path` in the request's frame, or in GPS coordinates for GPS requests. The swaths are sampled every `default_turn_point_distance`. A controller can follow it directly, for example with the `FollowPath` behavior tree node.
-- `coverage_path`: the same plan as ordered `swaths`, each with its start and end point, and `turns`, one `nav_msgs/Path` for everything driven between two swaths. Use it when the robot works differently on swaths and in turns. `swaths_ordered` and `contains_turns` tell whether the route and path stages ran.
-- `coverage_path.velocities`, `coverage_path.is_backward` and `coverage_path.section_types`: one entry for each pose of `nav_path`. `is_backward` marks reversing, which `REEDS_SHEPP` turns can contain. `section_types` tells whether a pose is on a swath (`SWATH`, 1), in a curve (`TURN`, 2) or on a straight connection along the headland or between cells (`HL_SWATH`, 3). The constants are defined in `PathComponents` and match Fields2Cover's `PathSectionType`.
+- `coverage_path`: the same plan as ordered `swaths`, each with its start and end point, and `turns`, one `nav_msgs/Path` for each curve that connects them. Use it when the robot works differently on swaths and in turns. `swaths_ordered` and `contains_turns` tell whether the route and path stages ran.
+- `coverage_path.velocities` and `coverage_path.is_backward`: one entry for each pose of `nav_path`. `is_backward` marks reversing, which `REEDS_SHEPP` turns can contain. The server does not set robot speeds, so `velocities` holds the Fields2Cover default of 1 m/s.
 - `task_time`: the time to drive `nav_path` at those velocities, in seconds.
 - `planning_time` and `error_code`.
 
-`coverage_path.swaths` only holds the swaths that cover the field, although decomposition can occasionally leave a swath whose start and end are the same point.
-The connections along the headland or between cells, and the legs to and from a start pose, are part of `turns`.
-Every turn ends at the start of the next swath. The straight parts of a turn are not sampled in `turns`; `nav_path` has them sampled.
-
-<figure markdown="span">
-  ![A plan colored by section type](assets/coverage_section_types.png){ width="700px" }
-  <figcaption>A TSP plan from a start pose, colored by <code>section_types</code>. Only the blue swaths are in <code>coverage_path.swaths</code>; the curves and the straight connections, including the leg from the start pose, are in <code>coverage_path.turns</code>.</figcaption>
-</figure>
-
-In C++, `opennav_coverage::util::PathComponentsIterator` from `opennav_coverage/utils.hpp` walks through the swaths in driving order, each with the turn after it.
-A plan from a start pose begins with a turn, which `getLeadingTurn()` returns, and its return leg is the turn after the last swath.
+The straight parts of the connections that run along the headland or between cells, and the legs to and from a start pose, are reported as swaths in `coverage_path`, and the corners between them as separate turns.
+Such a straight part is merged into the swath next to it when no turn separates them, so `coverage_path` can hold more or fewer swaths than the field has.
+Use `nav_path` for the exact line the robot drives.
+In C++, `opennav_coverage::util::PathComponentsIterator` from `opennav_coverage/utils.hpp` walks through the swaths and turns in driving order.
 
 When planning fails, `error_code` tells why, and the server log has the details:
 
@@ -241,8 +222,7 @@ When planning fails, `error_code` tells why, and the server log has the details:
 |-------|-------------------------------------|-----------------------------------------------------------------------------------------------|
 | `801` | `INTERNAL_F2C_ERROR`                | Fields2Cover failed while planning.                                                           |
 | `802` | `INVALID_MODE_SET`                  | A mode is invalid or not supported in this combination, or the headland leaves nothing to cover. |
-| `803` | `INVALID_REQUEST`                   | `generate_path` without `generate_route`, or `row_swath_mode` set.                            |
-| `805` | `INVALID_COORDS`                    | A missing or malformed field, or a GPS request whose `frame_id` is not a coordinate system.  |
+| `803` | `INVALID_REQUEST`, `INVALID_COORDS` | `generate_path` without `generate_route`, `row_swath_mode` set, a missing or malformed field, or a GPS request whose `frame_id` is not a coordinate system. |
 
 ## Fields with Voids and Concave Shapes
 
