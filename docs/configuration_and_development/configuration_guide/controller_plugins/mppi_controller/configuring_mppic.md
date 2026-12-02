@@ -482,7 +482,7 @@ Type: `double` Default: `0.5`
 
 Type: `int` Default: `20`
 
-:   Checks that the candidate trajectories are sufficiently far along their way tracking the path to apply the alignment critic. This ensures that path alignment is only considered when actually tracking the path, preventing awkward initialization motions preventing the robot from leaving the path to achieve the appropriate heading. Below this threshold the critic returns without contributing any cost, so `cost_weight` has no effect until it is met. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for sizing this relative to your path resolution.
+:   Checks that the candidate trajectories are sufficiently far along their way tracking the path to apply the alignment critic. This ensures that path alignment is only considered when actually tracking the path, preventing awkward initialization motions preventing the robot from leaving the path to achieve the appropriate heading. Below this threshold the critic returns without contributing any cost. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for more information.
 
 ### **`max_path_occupancy_ratio`**
 
@@ -528,7 +528,7 @@ Type: `double` Default: `0.5`
 
 Type: `int` Default: `4`
 
-:   Number of path points after furthest one any trajectory achieves to compute path angle relative to. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for sizing this relative to your path resolution.
+:   Number of path points after furthest one any trajectory achieves to compute path angle relative to. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for more information.
 
 ### **`max_angle_to_furthest`**
 
@@ -572,7 +572,7 @@ Type: `double` Default: `1.4`
 
 Type: `int` Default: `6`
 
-:   Number of path points after furthest one any trajectory achieves to drive path tracking relative to. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for sizing this relative to your path resolution.
+:   Number of path points after furthest one any trajectory achieves to drive path tracking relative to. See [Prediction Horizon, Costmap Sizing, and Offsets](#mppi-prediction-horizon-offsets) for more information.
 
 ## Prefer Forward Critic { #mppi-prefer-forward-critic }
 
