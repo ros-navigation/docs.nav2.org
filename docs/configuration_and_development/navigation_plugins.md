@@ -209,15 +209,17 @@ For tutorials on creating your own plugins, please see:
 
 <div class="center-table" markdown>
 
-| Plugin Name                | Creator         | Description                                                                                                                                  |
-|----------------------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| [SimpleProgressChecker][]  | David Lu!!      | A plugin to check whether the robot was able to move a minimum distance in a given time to make progress towards a goal                      |
-| [PoseProgressChecker][]    | Guillaume Doisy | A plugin to check whether the robot was able to move a minimum distance or angle in a given time to make progress towards a goal             |
+| Plugin Name                  | Creator         | Description                                                                                                                                  |
+|------------------------------|-----------------|----------------------------------------------------------------------------------------------------------------------------------------------|
+| [SimpleProgressChecker][]    | David Lu!!      | A plugin to check whether the robot was able to move a minimum distance in a given time to make progress towards a goal                      |
+| [PoseProgressChecker][]      | Guillaume Doisy | A plugin to check whether the robot was able to move a minimum distance or angle in a given time to make progress towards a goal             |
+| [CompositeProgressChecker][] | Guillaume Doisy | A plugin to run several progress checker plugins at once, the robot is making progress only if all of them report progress                   |
 
 </div>
 
 [SimpleProgressChecker]: https://github.com/ros-navigation/navigation2/blob/main/nav2_controller/plugins/simple_progress_checker.cpp
 [PoseProgressChecker]: https://github.com/ros-navigation/navigation2/blob/main/nav2_controller/plugins/pose_progress_checker.cpp
+[CompositeProgressChecker]: https://github.com/ros-navigation/navigation2/blob/main/nav2_controller/plugins/composite_progress_checker.cpp
 
 ## Path Handlers
 
