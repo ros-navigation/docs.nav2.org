@@ -26,6 +26,8 @@ nav:
     - PathHandlerSelector: actions/PathHandlerSelector.md
     - NavigateThroughPoses: actions/NavigateThroughPoses.md
     - ComputePathThroughPoses: actions/ComputePathThroughPoses.md
+    - ComputeCoveragePath: actions/ComputeCoveragePath.md
+    - CancelCoverage: actions/CancelCoverage.md
     - RemovePassedGoals: actions/RemovePassedGoals.md
     - RemoveInCollisionGoals: actions/RemoveInCollisionGoals.md
     - CancelControl: actions/CancelControl.md
