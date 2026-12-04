@@ -208,6 +208,13 @@ The plugins listed below are inside the `nav2_controller` namespace.
 
     [:octicons-arrow-right-24: Go][pose-progress-checker]
 
+- :material-progress-check: **CompositeProgressChecker**
+
+    ---
+    Combines several progress checkers, all of which must report progress.
+
+    [:octicons-arrow-right-24: Go][composite-progress-checker]
+
 - :material-axis: **AxisGoalChecker**
 
     ---
