@@ -77,7 +77,7 @@ Type: `double` Default: `0.0`
 
 :   Same as `model_delay_vx` for the vy axis (holonomic only)
 
-### **`model_delay_wx`**
+### **`model_delay_wz`**
 
 Type: `double` Default: `0.0`
 
@@ -208,12 +208,6 @@ Type: `bool` Default: `false`
 Type: `int` Default: `2`
 
 :   The order of the Savitzky-Golay filter (SGF) used for smoothing the optimal control sequence. Must be either `1` (1st order) or `2` (2nd order). Recommend using second order, as first order can oversmooth making it difficult to fit through tight situations, but comes with the benefit of being smoother.
-
-### **`publish_critics_stats`**
-
-Type: `bool` Default: `false`
-
-:   Whether to publish statistics about each critic's performance. When enabled, publishes a `nav2_msgs::msg::CriticsStats` message containing critic names, whether they changed costs, and the sum of costs added by each critic for all trajectory samples. Useful for debugging and tuning critic behavior but should not be enabled for generic runtime use.
 
 ### **`open_loop`**
 
