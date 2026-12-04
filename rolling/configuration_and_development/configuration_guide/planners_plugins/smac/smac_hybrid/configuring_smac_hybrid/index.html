@@ -21785,7 +21785,7 @@ in overrides/partials/header.html -->
 </dl>
 <h3 id="nameallow_primitive_interpolation"><strong><code>&lt;name&gt;.allow_primitive_interpolation</code></strong><a class="headerlink" href="#nameallow_primitive_interpolation" title="Permanent link"></a></h3>
 <dl>
-<dt>Type: <code>bool</code> Default: <code>false</code></dt>
+<dt>Type: <code>bool</code> Default: <code>true</code></dt>
 <dd>
 <p>Advanced feature: Allows a user to add additional primitives to the exploration set to interpolate between the angular quantization jumps between the normal primitive set (e.g. left, right, straight). This generates additional primitives such that every angular bin between the furthest-left and furthest-right are represented in the primitive set for exploration. That way, if the settings (e.x. 0.4 turning rad, 5cm costmap, 72 bins) jump by 3 quantizations, you can explore not simply 0,3,6,9,... but the full 1,2,3,4,5,6,7,8,9,... set. This typically comes at an increased computation time, but can remove "zig-zag"-like behavior when your base primitive set is significantly not representative. It may come at less compute times when used in more confined settings like hallways whereas it can follow a narrow heuristic channel better. When this is enabled, users should take care to re-tune <code>angle_quantization_bins</code>, since such a large number is not required. To continue with the previous example, when enabled, it is the same as <code>angle_quantization_bins</code> set to 24 (e.g. <code>24 * 3 = 72</code>), so 32 might be a good selection to start with to get higher quality without substantial changes in compute time.</p>
 </dd>
@@ -21862,7 +21862,7 @@ in overrides/partials/header.html -->
 </dl>
 <h3 id="namecoarse_search_resolution"><strong><code>&lt;name&gt;.coarse_search_resolution</code></strong><a class="headerlink" href="#namecoarse_search_resolution" title="Permanent link"></a></h3>
 <dl>
-<dt>Type: <code>int</code> Default: <code>4</code></dt>
+<dt>Type: <code>int</code> Default: <code>1</code></dt>
 <dd>
 <p>Number of goal heading bins to skip during the coarse search phase of analytic expansion goal-finding. When a goal is found, a fine search is performed to determine the exact path during full-resolution. This parameter is only used when the goal heading mode is set to <code>"ALL_DIRECTION"</code> and It helps to reduce search time of analytic expansions.</p>
 </dd>
