@@ -738,6 +738,12 @@ The default value is set to *50* milliseconds, and should be adjusted based on t
 
 Prior to [PR 5840](https://github.com/ros-navigation/navigation2/pull/5840), switching between SMAC planners at runtime was not supported due to static variables in the SMAC planner implementations causing conflicts when multiple instances were created. The PR addressed this issue by refactoring the SMAC planner code to eliminate the use of static variables, allowing multiple instances of different SMAC planners to coexist without conflicts.
 
+## Smac Hybrid-A\* allow_primitive_interpolation Enabled by Default
+
+[PR #6183](https://github.com/ros-navigation/navigation2/pull/6183) changes the default of `allow_primitive_interpolation` in the Smac Hybrid-A\* planner from `false` to `true`.
+If you relied on the previous default, set `allow_primitive_interpolation: false` explicitly.
+When it is enabled, consider re-tuning `angle_quantization_bins`, as described in the Smac Hybrid-A\* configuration guide.
+
 ## OMNI Analytic Expansion Support in SmacPlannerLattice
 
 [PR #5965](https://github.com/ros-navigation/navigation2/pull/5965) adds omnidirectional (OMNI) analytic expansion support to `SmacPlannerLattice`.

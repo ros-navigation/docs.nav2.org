@@ -97,7 +97,7 @@ Type: `double` Default: `0.2`
 
 ### **`wz_std`**
 
-Type: `double` Default: `0.2`
+Type: `double` Default: `0.4`
 
 :   Sampling standard deviation for Wz (angular velocity)
 

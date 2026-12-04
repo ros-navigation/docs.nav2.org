@@ -245,7 +245,7 @@ Type: `double` Default: `0.5`
 
 ### **`z_short`**
 
-Type: `double` Default: `0.005`
+Type: `double` Default: `0.05`
 
 :   Mixture weight for `z_short` part of model, sum of all used z weight must be 1. Beam uses all 4, likelihood model uses `z_hit` and `z_rand`.
 

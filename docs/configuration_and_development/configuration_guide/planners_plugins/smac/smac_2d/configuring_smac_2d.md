@@ -60,7 +60,7 @@ Type: `double` Default: `2.0`
 
 ### **`<name>.cost_travel_multiplier`**
 
-Type: `double` Default: `2.0`
+Type: `double` Default: `1.0`
 
 :   Cost multiplier to apply to search to steer away from high cost areas. Larger values will place in the center of aisles more exactly (if non-*FREE* cost potential field exists) but take slightly longer to compute. To optimize for speed, a value of `1.0` is reasonable. A reasonable tradeoff value is `2.0`. A value of `0.0` effective disables steering away from obstacles and acts like a naive binary search A\*.
 

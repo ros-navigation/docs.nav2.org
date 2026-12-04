@@ -105,7 +105,7 @@ Type: `double` Default: `1.0`
 
 ### **`radius_to_achieve_node`**
 
-Type: `double` Default: `1.0`
+Type: `double` Default: `2.0`
 
 :   The radius for non-boundary conditions to mark the node as achieved once within tolerance of, when using `ComputeAndTrackRoute`. Note that this is a radius to consider achievable, however a refinement process takes place to most accurately identify when a node is reached. The radius is the trigger to start this process. Set this generously based on path tracking tolerances.
 
