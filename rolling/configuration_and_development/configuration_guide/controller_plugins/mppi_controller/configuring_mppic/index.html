@@ -18556,10 +18556,10 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
-  <a href="#model_delay_wx" class="md-nav__link">
+  <a href="#model_delay_wz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        model_delay_wx
+        model_delay_wz
       
     </span>
   </a>
@@ -18791,17 +18791,6 @@ SUVORK5CYII=
     <span class="md-ellipsis">
       
         sgf_order
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publish_critics_stats" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        publish_critics_stats
       
     </span>
   </a>
@@ -22092,10 +22081,10 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
-  <a href="#model_delay_wx" class="md-nav__link">
+  <a href="#model_delay_wz" class="md-nav__link">
     <span class="md-ellipsis">
       
-        model_delay_wx
+        model_delay_wz
       
     </span>
   </a>
@@ -22327,17 +22316,6 @@ SUVORK5CYII=
     <span class="md-ellipsis">
       
         sgf_order
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#publish_critics_stats" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        publish_critics_stats
       
     </span>
   </a>
@@ -23613,7 +23591,7 @@ Supported motion model plugins include <code>"mppi::DiffDriveMotionModel"</code>
 <p>Same as <code>model_delay_vx</code> for the vy axis (holonomic only)</p>
 </dd>
 </dl>
-<h3 id="model_delay_wx"><strong><code>model_delay_wx</code></strong><a class="headerlink" href="#model_delay_wx" title="Permanent link"></a></h3>
+<h3 id="model_delay_wz"><strong><code>model_delay_wz</code></strong><a class="headerlink" href="#model_delay_wz" title="Permanent link"></a></h3>
 <dl>
 <dt>Type: <code>double</code> Default: <code>0.0</code></dt>
 <dd>
@@ -23765,13 +23743,6 @@ Supported motion model plugins include <code>"mppi::DiffDriveMotionModel"</code>
 <dt>Type: <code>int</code> Default: <code>2</code></dt>
 <dd>
 <p>The order of the Savitzky-Golay filter (SGF) used for smoothing the optimal control sequence. Must be either <code>1</code> (1st order) or <code>2</code> (2nd order). Recommend using second order, as first order can oversmooth making it difficult to fit through tight situations, but comes with the benefit of being smoother.</p>
-</dd>
-</dl>
-<h3 id="publish_critics_stats"><strong><code>publish_critics_stats</code></strong><a class="headerlink" href="#publish_critics_stats" title="Permanent link"></a></h3>
-<dl>
-<dt>Type: <code>bool</code> Default: <code>false</code></dt>
-<dd>
-<p>Whether to publish statistics about each critic's performance. When enabled, publishes a <code>nav2_msgs::msg::CriticsStats</code> message containing critic names, whether they changed costs, and the sum of costs added by each critic for all trajectory samples. Useful for debugging and tuning critic behavior but should not be enabled for generic runtime use.</p>
 </dd>
 </dl>
 <h3 id="open_loop"><strong><code>open_loop</code></strong><a class="headerlink" href="#open_loop" title="Permanent link"></a></h3>
