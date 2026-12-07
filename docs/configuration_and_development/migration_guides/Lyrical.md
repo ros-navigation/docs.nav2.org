@@ -174,3 +174,9 @@ Now:
 virtual bool check(
   const geometry_msgs::msg::PoseStamped & current_pose) = 0;
 ```
+
+### CompositeProgressChecker
+
+[PR #6902](https://github.com/ros-navigation/navigation2/pull/6902) adds the [CompositeProgressChecker][composite-progress-checker] (`nav2_controller::CompositeProgressChecker`), a progress checker plugin that runs several nested progress checker plugins at once: the robot is making progress only if all of them report progress.
+
+It allows, for instance, a short-term check to be paired with a long-term one (a larger distance over a longer time), to catch a robot that keeps moving without going anywhere. Existing configurations require no changes.
