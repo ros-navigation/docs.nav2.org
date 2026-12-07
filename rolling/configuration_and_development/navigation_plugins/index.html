@@ -15469,6 +15469,8 @@ SUVORK5CYII=
       
         
       
+        
+      
     
     
 
@@ -15632,6 +15634,52 @@ SUVORK5CYII=
   <!-- Typeset title -->
   
     PoseProgressChecker
+  
+
+
+    <!-- Navigation link subtitle -->
+    
+  </span>
+
+  <!-- Navigation link to encrypted content -->
+  
+
+  <!-- Navigation link status -->
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+
+  <!-- Determine classes -->
+  
+  
+
+  <!-- Determine active page for paginated views -->
+  
+
+  <!-- Navigation item with nested items -->
+  
+    <li class="md-nav__item">
+      <a href="../configuration_guide/core_servers/controller_server/controller_server_plugins/composite_progress_checker/" class="md-nav__link">
+        
+  
+
+  <!-- Navigation link icon -->
+  
+
+  <!-- Navigation link title -->
+  <span class="md-ellipsis">
+    
+
+  <!-- Typeset title -->
+  
+    CompositeProgressChecker
   
 
 
@@ -21651,6 +21699,11 @@ For tutorials on creating your own plugins, please see:</p>
 <td><a href="https://github.com/ros-navigation/navigation2/blob/main/nav2_controller/plugins/pose_progress_checker.cpp">PoseProgressChecker</a></td>
 <td>Guillaume Doisy</td>
 <td>A plugin to check whether the robot was able to move a minimum distance or angle in a given time to make progress towards a goal</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ros-navigation/navigation2/blob/main/nav2_controller/plugins/composite_progress_checker.cpp">CompositeProgressChecker</a></td>
+<td>Guillaume Doisy</td>
+<td>A plugin to run several progress checker plugins at once, the robot is making progress only if all of them report progress</td>
 </tr>
 </tbody>
 </table>
