@@ -182,3 +182,10 @@ virtual bool check(
 Previously, the distance was measured in a straight line from the path or goal, through obstacles. When the path ran behind an obstacle, the cells next to the obstacle looked closest to the path, so the robot could be pulled into the obstacle and stall. Now the distance follows the free cells around lethal obstacles. If the robot cannot be reached around obstacles, the critic falls back to straight line distances.
 
 Existing configurations require no changes, as `obstacle_aware_propagation` defaults to `false`. [PathAlignCritic][path-align-critic] and [GoalAlignCritic][goal-align-critic] ignore it.
+
+
+### CompositeProgressChecker
+
+[PR #6902](https://github.com/ros-navigation/navigation2/pull/6902) adds the [CompositeProgressChecker][composite-progress-checker] (`nav2_controller::CompositeProgressChecker`), a progress checker plugin that runs several nested progress checker plugins at once: the robot is making progress only if all of them report progress.
+
+It allows, for instance, a short-term check to be paired with a long-term one (a larger distance over a longer time), to catch a robot that keeps moving without going anywhere. Existing configurations require no changes.
