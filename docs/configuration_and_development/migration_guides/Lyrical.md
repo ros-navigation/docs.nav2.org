@@ -175,6 +175,15 @@ virtual bool check(
   const geometry_msgs::msg::PoseStamped & current_pose) = 0;
 ```
 
+### DWB Distance Critics Can Measure Around Obstacles
+
+[PR #6693](https://github.com/ros-navigation/navigation2/pull/6693) adds the `obstacle_aware_propagation` parameter to [PathDistCritic][path-dist-critic] and [GoalDistCritic][goal-dist-critic]. When enabled, the distance to the path or goal is measured around lethal obstacles instead of through them.
+
+Previously, each cell scored the Manhattan distance to the nearest path or goal cell, measured through obstacles. When the path ran behind an obstacle, the cells next to the obstacle looked closest to the path, so the robot could be pulled into the obstacle and stall. Now a breadth-first search (BFS) over the 4-connected grid expands from the path or goal and does not expand through lethal cells, so each cell scores the length of the shortest walk around lethal obstacles, counted in cells. Inscribed and unknown cells are not blocked. If the search cannot reach the robot's cell, the critic falls back to the Manhattan distance.
+
+Existing configurations require no changes, as `obstacle_aware_propagation` defaults to `false`. [PathAlignCritic][path-align-critic] and [GoalAlignCritic][goal-align-critic] ignore it.
+
+
 ### CompositeProgressChecker
 
 [PR #6902](https://github.com/ros-navigation/navigation2/pull/6902) adds the [CompositeProgressChecker][composite-progress-checker] (`nav2_controller::CompositeProgressChecker`), a progress checker plugin that runs several nested progress checker plugins at once: the robot is making progress only if all of them report progress.
