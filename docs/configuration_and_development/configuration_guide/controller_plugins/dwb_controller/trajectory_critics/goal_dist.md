@@ -18,7 +18,7 @@ Type: `string` Default: `"last"`
 
 Type: `bool` Default: `false`
 
-:   Whether to measure the distance to the goal around lethal obstacles instead of through them. Falls back to straight line distances if the robot cannot be reached around obstacles.
+:   Whether to measure the distance to the goal around the lethal obstacles instead of through them. When enabled, a breadth-first search (BFS) expands using 4 neighbors from the goal cell and it does not expand through lethal cells. So each cell scores the shortest distance to goal. Inscribed and unknown cells are not blocked. If the search cannot reach the robot's cell, the critic falls back to Manhattan distance which ignores the obstacles in scoring.
 
 ### **`<dwb plugin>.<name>.scale`**
 
