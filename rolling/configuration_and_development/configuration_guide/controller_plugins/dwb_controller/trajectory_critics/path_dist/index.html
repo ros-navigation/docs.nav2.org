@@ -18276,6 +18276,17 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
+  <a href="#dwb-pluginnameobstacle_aware_propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;dwb plugin&gt;.&lt;name&gt;.obstacle_aware_propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#dwb-pluginnamescale" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -20654,6 +20665,17 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
+  <a href="#dwb-pluginnameobstacle_aware_propagation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        &lt;dwb plugin&gt;.&lt;name&gt;.obstacle_aware_propagation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#dwb-pluginnamescale" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -20811,6 +20833,13 @@ in overrides/partials/header.html -->
 <dt>Type: <code>string</code> Default: <code>"last"</code></dt>
 <dd>
 <p>last, sum, or product combination methods.</p>
+</dd>
+</dl>
+<h3 id="dwb-pluginnameobstacle_aware_propagation"><strong><code>&lt;dwb plugin&gt;.&lt;name&gt;.obstacle_aware_propagation</code></strong><a class="headerlink" href="#dwb-pluginnameobstacle_aware_propagation" title="Permanent link"></a></h3>
+<dl>
+<dt>Type: <code>bool</code> Default: <code>false</code></dt>
+<dd>
+<p>Whether to measure the distance to the path around the lethal obstacles instead of through them. When enabled, a breadth-first search (BFS) expands using 4 neighbors from path cells and it does not expand through lethal cells. So each cell scores the shortest distance to path. Inscribed and unknown cells are not blocked. If the search cannot reach the robot's cell, the critic falls back to Manhattan distance which ignores the obstacles in scoring.</p>
 </dd>
 </dl>
 <h3 id="dwb-pluginnamescale"><strong><code>&lt;dwb plugin&gt;.&lt;name&gt;.scale</code></strong><a class="headerlink" href="#dwb-pluginnamescale" title="Permanent link"></a></h3>
