@@ -20348,17 +20348,6 @@ SUVORK5CYII=
 </li>
       
         <li class="md-nav__item">
-  <a href="#goal-validation-in-action-servers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Goal Validation in Action Servers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#new-zoneparameterfilter-costmap-filter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -22200,17 +22189,6 @@ SUVORK5CYII=
 </li>
       
         <li class="md-nav__item">
-  <a href="#goal-validation-in-action-servers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Goal Validation in Action Servers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#new-zoneparameterfilter-costmap-filter" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -23143,40 +23121,6 @@ Zones fail safe: if the zone frame transform is unavailable, no points are exclu
 </ul>
 <p>The Nav2 action definitions now include <code>GOAL_REJECTED=1</code> and <code>SEND_GOAL_FAILURE=2</code> error codes. Action definitions that support timeout handling also define a <code>TIMEOUT</code> error code. These codes are written to the <code>error_code_id</code> output and the corresponding reason is written to <code>error_msg</code> when the action request or execution fails.</p>
 <p>Custom action definitions used with <code>BtActionNode</code> should add the new error codes to their result definitions. Custom BT action nodes should remove duplicate <code>error_code_id</code> and <code>error_msg</code> output ports and <code>on_timeout</code> overrides that only provide this common behavior. Override <code>on_goal_rejected</code> or <code>on_send_goal_failure</code> when custom handling is required. If an action definition does not provide one of the standard codes, <code>BtActionNode</code> uses <code>UNKNOWN</code> when available and warns during construction.</p>
-<h2 id="goal-validation-in-action-servers">Goal Validation in Action Servers<a class="headerlink" href="#goal-validation-in-action-servers" title="Permanent link"></a></h2>
-<p><a href="https://github.com/ros-navigation/navigation2/pull/6279">PR #6279</a> adds a dedicated goal validation callback to Nav2 action servers.
-That means <code>goal_received_callback</code> can now be used to check incoming goals statically and reject if needed, instead of starting and aborting execution.</p>
-<p>This changes the <code>create_action_server</code> signature. It now expects a goal validation callback before the completion callback:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><span class="c1">// Old style</span>
-</span><span id="__span-27-2"><span class="n">action_server_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create_action_server</span><span class="o">&lt;</span><span class="n">ActionT</span><span class="o">&gt;</span><span class="p">(</span>
-</span><span id="__span-27-3"><span class="w">  </span><span class="s">"my_action"</span><span class="p">,</span>
-</span><span id="__span-27-4"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">execute</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-27-5"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">onCompletion</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-27-6"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span>
-</span><span id="__span-27-7"><span class="w">  </span><span class="nb">true</span><span class="p">);</span>
-</span></code></pre></div>
-<p>To:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><span class="c1">// New style</span>
-</span><span id="__span-28-2"><span class="n">action_server_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create_action_server</span><span class="o">&lt;</span><span class="n">ActionT</span><span class="o">&gt;</span><span class="p">(</span>
-</span><span id="__span-28-3"><span class="w">  </span><span class="s">"my_action"</span><span class="p">,</span>
-</span><span id="__span-28-4"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">execute</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-28-5"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">goalReceived</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">placeholders</span><span class="o">::</span><span class="n">_1</span><span class="p">),</span>
-</span><span id="__span-28-6"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">onCompletion</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-28-7"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span>
-</span><span id="__span-28-8"><span class="w">  </span><span class="nb">true</span><span class="p">);</span>
-</span></code></pre></div>
-<p>If you do not need goal-time validation, pass <code>nullptr</code>.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><span class="n">action_server_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create_action_server</span><span class="o">&lt;</span><span class="n">ActionT</span><span class="o">&gt;</span><span class="p">(</span>
-</span><span id="__span-29-2"><span class="w">  </span><span class="s">"my_action"</span><span class="p">,</span>
-</span><span id="__span-29-3"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">execute</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-29-4"><span class="w">  </span><span class="nb">nullptr</span><span class="p">,</span>
-</span><span id="__span-29-5"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">bind</span><span class="p">(</span><span class="o">&amp;</span><span class="n">MyServer</span><span class="o">::</span><span class="n">onCompletion</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">),</span>
-</span><span id="__span-29-6"><span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="p">(</span><span class="mi">500</span><span class="p">),</span>
-</span><span id="__span-29-7"><span class="w">  </span><span class="nb">true</span><span class="p">);</span>
-</span></code></pre></div>
-<p>The recommended migration pattern is to move fast validation checks (e.g. invalid plugin IDs, empty paths / waypoint lists) out of execute-time logic and into <code>goal_received_callback</code>.
-This makes invalid requests fail earlier, avoids unnecessary execution spin-up, and cleanly rejects unsupported goals.</p>
-<p>Additionally, <code>BtActionServer</code> now reports <code>GOAL_REJECTED</code> (instead of <code>UNKNOWN</code>) when execution cannot start due to a missing current goal.</p>
 <h2 id="new-zoneparameterfilter-costmap-filter">New ZoneParameterFilter Costmap Filter<a class="headerlink" href="#new-zoneparameterfilter-costmap-filter" title="Permanent link"></a></h2>
 <p><a href="https://github.com/ros-navigation/navigation2/pull/6104">PR #6104</a> adds a new <code>ZoneParameterFilter</code> costmap filter that sets ROS parameters on other nodes based on the robot's position using a filter mask. Each mask value selects a declared state carrying parameter setpoints, for example a lower <code>FollowPath.max_vel_x</code> inside a snow zone. Leaving all zones, or entering a zone with mask value <code>0</code>, restores the declared <code>nominal_defaults</code>. Every state transition is published as <code>std_msgs/UInt8</code> on the <code>state_event_topic</code>. See the <a class="autorefs autorefs-internal" href="../../../configuration_guide/core_servers/costmap_2d/costmap_filters/zone_parameter_filter/zone_parameter_filter/#zone-parameter-filter-parameters">Zone Parameter Filter Parameters</a> configuration page for the parameters and an example, and the <a class="autorefs autorefs-internal" href="../../../../tutorials/general_tutorials/navigation2_with_zone_parameter_filter/#navigating-with-zone-parameter-overrides">Navigating with Zone Parameter Overrides</a> tutorial.</p>
 <figure>
