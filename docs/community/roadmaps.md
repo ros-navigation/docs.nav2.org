@@ -27,6 +27,7 @@ For a full list of important completed changes in the project, see the Migration
 - [ ] :roadmap-size-small: - Review time synchronous behavior in Nav2 (no uses of ``Time(0)``, arbitrary ``now()``, etc) of subscriptions, publishers, TF, and others
 - [x] :roadmap-size-large: - Update to new documentation website with a modern format and styling
 - [ ] :roadmap-size-medium: - Continue developing solutions to use path tracking error in plugins and servers
+- [x] :roadmap-size-medium: - Add validation for incoming messages across Nav2 servers and plugins, rejecting malformed data before it is used.
 
 ## Lyrical Roadmap
 
