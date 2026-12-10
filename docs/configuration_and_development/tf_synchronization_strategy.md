@@ -12,7 +12,7 @@ You can refer to the following guide to choose which combination of timestamp an
 | --- | --- | --- |
 | Transform sensor observations, such as scans and point clouds, or stamped computed results other than poses | The observation's capture timestamp or the result's own timestamp | `getStampedTransform(target_frame, source_frame, stamp, transform_tolerance)` |
 | Express a stamped pose in another frame | The input pose's timestamp | `transformStampedPose(target_frame, input_pose, transform_tolerance)` |
-| Get a frame's pose at a specific timestamp, or its latest pose while waiting for it to become available | The data's timestamp, or a zero timestamp for the latest common time (no age check) | `getStampedPose(target_frame, source_frame, stamp, transform_tolerance)` |
+| Get a frame's pose at a specific timestamp | The data's timestamp | `getStampedPose(target_frame, source_frame, stamp, transform_tolerance)` |
 | Get the robot's or another frame's current pose for a control loop or periodic check, with no incoming data timestamp | The latest common time available along the TF chain | `getLatestPose(target_frame, source_frame, staleness_threshold)` |
 | Get the current transform between frames for an operation with no incoming data timestamp | The latest common time available along the TF chain | `getLatestTransform(target_frame, source_frame, staleness_threshold)` |
 | Express an observation from one time in a target frame at another time, accounting for motion | Both timestamps, through a fixed frame such as `odom` | `getStampedTransform(target_frame, target_time, source_frame, source_time, fixed_frame, transform_tolerance)` |
