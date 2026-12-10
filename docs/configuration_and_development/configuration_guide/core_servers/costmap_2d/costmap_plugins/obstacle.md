@@ -53,7 +53,7 @@ Type: `double` Default: `0.05`
 
 Type: `string` Default: `""`
 
-:   Namespace of sources of data.
+:   Namespace of sources of data. Example `"scan pointcloud camera"`
 
 ### **`<obstacle layer>.<data source>.topic`**
 
