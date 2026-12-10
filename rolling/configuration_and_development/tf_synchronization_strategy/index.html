@@ -21002,6 +21002,11 @@ in overrides/partials/header.html -->
 <td><code>transformStampedPose(target_frame, input_pose, transform_tolerance)</code></td>
 </tr>
 <tr>
+<td>Get a frame's pose at a specific timestamp</td>
+<td>The data's timestamp</td>
+<td><code>getStampedPose(target_frame, source_frame, stamp, transform_tolerance)</code></td>
+</tr>
+<tr>
 <td>Get the robot's or another frame's current pose for a control loop or periodic check, with no incoming data timestamp</td>
 <td>The latest common time available along the TF chain</td>
 <td><code>getLatestPose(target_frame, source_frame, staleness_threshold)</code></td>
@@ -21023,6 +21028,7 @@ in overrides/partials/header.html -->
 <ul>
 <li><strong>Latest</strong> lookups return immediately. A positive <code>staleness_threshold</code> rejects outdated dynamic transforms. See <a href="#transform-staleness-checking">Transform staleness checking</a> below for configuration details.</li>
 <li><strong>Stamped</strong> lookups can wait up to <code>transform_tolerance</code> (a <code>double</code> in seconds). This is a wait timeout, not an allowance for timestamp error or extrapolation.</li>
+<li>A zero <code>stamp</code> in a stamped lookup (<code>getStampedTransform</code> or <code>getStampedPose</code>) requests the latest common time along the TF chain, without a staleness check. With a positive <code>transform_tolerance</code>, this gives the latest data but waits for it to become available, which the latest lookups never do.</li>
 </ul>
 <h3 id="handling-lookup-results">Handling lookup results<a class="headerlink" href="#handling-lookup-results" title="Permanent link"></a></h3>
 <p>Lookup methods return <code>std::optional</code>; check the result before using it. An optional <code>error_msg</code> receives diagnostic details on failures.</p>
