@@ -23,7 +23,7 @@ While choosing an API, account for how it handles unavailable transforms:
 
 - **Latest** lookups return immediately. A positive `staleness_threshold` rejects outdated dynamic transforms. See [Transform staleness checking](#transform-staleness-checking) below for configuration details.
 - **Stamped** lookups can wait up to `transform_tolerance` (a `double` in seconds). This is a wait timeout, not an allowance for timestamp error or extrapolation.
-- A zero `stamp` in a stamped lookup (`getStampedTransform` or `getStampedPose`) requests the latest common time along the TF chain, without a staleness check. With a positive `transform_tolerance`, this gives the latest data but waits for it to become available, which the latest lookups never do. Waiting requires a dedicated thread servicing the TF buffer, which the manager's listener provides by default.
+- A zero `stamp` in a stamped lookup (`getStampedTransform` or `getStampedPose`) requests the latest common time along the TF chain, without a staleness check. With a positive `transform_tolerance`, this gives the latest data but waits for it to become available, which the latest lookups never do.
 
 ### Handling lookup results
 
