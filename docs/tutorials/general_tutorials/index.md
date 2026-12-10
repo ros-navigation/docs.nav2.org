@@ -102,6 +102,13 @@ Nav2 Tutorials
 
     [:octicons-arrow-right-24: Go][using-docking-server]
 
+- :material-view-grid: **Using Coverage Server**
+
+    ---
+    Complete coverage paths over fields, with voids, TSP routes and headlands.
+
+    [:octicons-arrow-right-24: Go][using-coverage-server]
+
 - :material-rotate-right: **Using Rotation Shim Controller**
 
     ---
