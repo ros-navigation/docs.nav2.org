@@ -44,6 +44,26 @@ It however adjusts the existing `change_penalty` to penalize _only_ changes in s
 
 As such, anyone that relies on the `change_penalty` increase for directional changes should reduce/remove that and instead use the `direction_change_penalty` with retuning or disabling the change penalty.
 
+### Path Handler Remaining Path Length
+
+[PR #6872](https://github.com/ros-navigation/navigation2/pull/6872) adds `getRemainingPathLength()` to the `nav2_core::PathHandler` interface. The Controller Server now uses it to fill `remaining_path_length` in the tracking feedback, instead of integrating the remaining path every control cycle.
+
+Custom path handler plugins must implement the new method, which returns the path length from the robot's position on the path to the end of the path:
+
+```cpp
+virtual double getRemainingPathLength() = 0;
+```
+
+`FeasiblePathHandler` now computes the remaining length from each pose once when a plan is set, and prunes passed poses by moving a start index instead of erasing them. The per-cycle cost no longer grows with the path length, which matters for very long paths such as coverage paths (2.5 cm pose spacing):
+
+| Poses | Before   | After    |
+|-------|----------|----------|
+| 10k   | 0.077 ms | 0.008 ms |
+| 50k   | 0.48 ms  | 0.008 ms |
+| 200k  | 2.5 ms   | 0.008 ms |
+
+Subclasses of `FeasiblePathHandler` that access the protected `global_plan_up_to_constraint_` member directly must be updated, as it is now a `PrunablePath`.
+
 ## Default BT Updates
 
 ### Recovery retries reset after navigation progress
