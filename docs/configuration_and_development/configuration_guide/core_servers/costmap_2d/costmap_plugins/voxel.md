@@ -87,9 +87,9 @@ Type: `double` Default: `0.05`
 
 ### **`<voxel layer>.observation_sources`**
 
-Type: `vector<string>` Default: `[""]`
+Type: `string` Default: `""`
 
-:   Namespace of sources of data.
+:   Namespace of sources of data. Example `"front_camera top_lidar left_rgbd"`
 
 ### **`<voxel layer>.<data source>.topic`**
 
