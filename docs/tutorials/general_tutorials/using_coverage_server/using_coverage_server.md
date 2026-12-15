@@ -51,11 +51,12 @@ Rolling has no Fields2Cover 2.1.1 binary yet, so on `main` it is built from sour
 
 Not every feature in this tutorial is on every branch:
 
-| Feature                                                        | `main` | `lyrical` | `jazzy-v2`, `humble-v2` |
-|----------------------------------------------------------------|--------|-----------|-------------------------|
-| Decomposition with `TSP` routes                                | Yes    | Yes       | Yes                     |
-| Decomposition with `BOUSTROPHEDON`, `SNAKE` or `SPIRAL` routes | Yes    | Yes       | Coming soon             |
-| `TSP` routes and the start pose                                | Yes    | Yes       | Yes                     |
+| Feature                                                        | `main` | `lyrical`   | `jazzy-v2`, `humble-v2` |
+|----------------------------------------------------------------|--------|-------------|-------------------------|
+| Decomposition with `TSP` routes                                | Yes    | Yes         | Yes                     |
+| Decomposition with `BOUSTROPHEDON`, `SNAKE` or `SPIRAL` routes | Yes    | Yes         | Coming soon             |
+| `TSP` routes and the start pose                                | Yes    | Yes         | Yes                     |
+| Robot speeds and the separate `INVALID_COORDS` code            | Yes    | Coming soon | Coming soon             |
 
 The `humble`, `iron`, `jazzy` and `kilted` branches use Fields2Cover 1.2.1 and have none of these features.
 The released Fields2Cover binaries are 2.1.1 now, so these branches need Fields2Cover 1.2.1 built from source.
@@ -74,6 +75,8 @@ coverage_server:
     operation_width: 0.7
     min_turning_radius: 0.35
     linear_curv_change: 200.0
+    cruise_velocity: 0.5
+    turn_velocity: 0.3
     default_headland_type: "CONSTANT"
     default_headland_width: 1.0
     default_swath_type: "NUMBER"
@@ -86,7 +89,15 @@ coverage_server:
 
 `operation_width` sets the distance between the swaths, and `min_turning_radius` and `linear_curv_change` shape the turns.
 `linear_curv_change` only affects `CONTINUOUS` turns and limits how fast their curvature may change, in 1/m²; the high value here makes the curvature transitions very short, so the turns stay close to plain Dubins turns.
+`cruise_velocity` is the robot's speed on the swaths and on the straight connections along the headland, and `turn_velocity` its speed in the curves, in m/s.
 The `default_` parameters are the settings used for every stage the request does not configure itself.
+
+!!! note
+
+    Fields2Cover caches the turns it plans and does not take the turn speed or the sampling distance into account.
+    Changing `turn_velocity` or `default_turn_point_distance` while the server runs can leave some turns at the old speed or spacing, so set them at startup.
+    This affects the requests that use the server's default path mode.
+    This is a known Fields2Cover issue and is on the list to fix.
 
 The Coverage Server is a lifecycle node like the other Nav2 servers.
 Add it to your launch file and to the `node_names` of a lifecycle manager, or load it into the Nav2 container as the `opennav_coverage_demo` package does:
@@ -209,7 +220,7 @@ The result contains:
 
 - `nav_path`: the whole plan as a `nav_msgs/Path` in the request's frame, or in GPS coordinates for GPS requests. The swaths are sampled every `default_turn_point_distance`. A controller can follow it directly, for example with the `FollowPath` behavior tree node.
 - `coverage_path`: the same plan as ordered `swaths`, each with its start and end point, and `turns`, one `nav_msgs/Path` for each curve that connects them. Use it when the robot works differently on swaths and in turns. `swaths_ordered` and `contains_turns` tell whether the route and path stages ran.
-- `coverage_path.velocities` and `coverage_path.is_backward`: one entry for each pose of `nav_path`. `is_backward` marks reversing, which `REEDS_SHEPP` turns can contain. The server does not set robot speeds, so `velocities` holds the Fields2Cover default of 1 m/s.
+- `coverage_path.velocities` and `coverage_path.is_backward`: one entry for each pose of `nav_path`. `is_backward` marks reversing, which `REEDS_SHEPP` turns can contain. `velocities` holds `cruise_velocity` on the swaths and straight connections and `turn_velocity` in the curves.
 - `task_time`: the time to drive `nav_path` at those velocities, in seconds.
 - `planning_time` and `error_code`.
 
@@ -224,7 +235,8 @@ When planning fails, `error_code` tells why, and the server log has the details:
 |-------|-------------------------------------|-----------------------------------------------------------------------------------------------|
 | `801` | `INTERNAL_F2C_ERROR`                | Fields2Cover failed while planning.                                                           |
 | `802` | `INVALID_MODE_SET`                  | A mode is invalid or not supported in this combination, or the headland leaves nothing to cover. |
-| `803` | `INVALID_REQUEST`, `INVALID_COORDS` | `generate_path` without `generate_route`, `row_swath_mode` set, a missing or malformed field, or a GPS request whose `frame_id` is not a coordinate system. |
+| `803` | `INVALID_REQUEST`                   | `generate_path` without `generate_route`, or `row_swath_mode` set.                            |
+| `805` | `INVALID_COORDS`                    | A missing or malformed field, or a GPS request whose `frame_id` is not a coordinate system.  |
 
 ## Fields with Voids and Concave Shapes
 
