@@ -209,3 +209,34 @@ Existing configurations require no changes, as `obstacle_aware_propagation` defa
 [PR #6902](https://github.com/ros-navigation/navigation2/pull/6902) adds the [CompositeProgressChecker][composite-progress-checker] (`nav2_controller::CompositeProgressChecker`), a progress checker plugin that runs several nested progress checker plugins at once: the robot is making progress only if all of them report progress.
 
 It allows, for instance, a short-term check to be paired with a long-term one (a larger distance over a longer time), to catch a robot that keeps moving without going anywhere. Existing configurations require no changes.
+
+### Route Operations Triggered on Approach
+
+[PR #6665](https://github.com/ros-navigation/navigation2/pull/6665) adds the `RouteOperationType::ON_APPROACH` route operation type, for operations triggered when the robot approaches a node ahead on the route, before it is achieved (e.g. pre-calling an elevator, requesting a traffic lock).
+The operations manager measures the distance along the route to each node ahead and calls `perform()` once per approach, with the node, the edge leading into it and the node's metadata.
+
+`RouteOperation` gains two virtual methods for `ON_APPROACH` operations:
+
+- `approachRadius()`: the largest distance along the route within which the operation may consider a node approached. It must be overridden by `ON_APPROACH` operations, else the operation throws when loaded.
+- `isApproaching(node, route_dist)`: whether the operation considers a node ahead approached, given the distance along the route to it. Defaults to `false`.
+
+It also adds the `nav2_route::ApproachNotifier` route operation, configured in the [Route Server][route-server], which publishes nodes with the `notify_on_approach` metadata set to `true` as `nav2_msgs/RouteNode` when approached:
+
+```json
+{
+  "type": "Feature",
+  "properties": {
+    "id": 3,
+    "frame": "map",
+    "metadata": {
+      "notify_on_approach": true
+    }
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [1.0, 2.0]
+  }
+}
+```
+
+Existing configurations and route operations require no changes.
