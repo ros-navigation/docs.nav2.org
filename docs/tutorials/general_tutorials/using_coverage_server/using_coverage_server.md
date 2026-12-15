@@ -312,7 +312,7 @@ With `use_start_pose` set to `true`, the route starts at `start_pose` and comes 
 
 ## Using It in a Behavior Tree
 
-`opennav_coverage_bt` provides the [ComputeCoveragePath][compute-coverage-path] node, which calls the server, and [CancelCoverage][cancel-coverage] to cancel it.
+`opennav_coverage_bt` provides the `ComputeCoveragePath` node, which calls the server, and `CancelCoverage` to cancel it. Their ports are listed in the [opennav_coverage README](https://github.com/open-navigation/opennav_coverage#behavior-tree-nodes).
 The field comes from a GML file (`file_field`) or from polygons (`polygons` and `polygons_frame_id`).
 Ports cover the stage flags, the decomposition, the route mode with its TSP settings, and the start pose:
 
