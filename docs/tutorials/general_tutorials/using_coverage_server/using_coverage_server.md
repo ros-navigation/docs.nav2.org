@@ -6,11 +6,13 @@ This tutorial shows how to plan complete coverage paths with the Coverage Server
 Complete coverage planning computes a path that passes over every part of a field or zone, for tasks like mowing, cleaning, spraying or planting.
 The server is built on [Fields2Cover](https://github.com/Fields2Cover/Fields2Cover) and plans in these stages:
 
-1. **Headland**: a band along the field boundary and around each void that is kept free for turning.
-2. **Decomposition** (optional): the area inside the headland is split into simpler cells.
-3. **Swaths**: parallel passes, one operation width apart, that cover the area inside the headland.
-4. **Route**: the order in which the swaths are driven.
-5. **Path**: the drivable path through the route, with turns that respect the robot's turning radius.
+1. **[Headland](https://fields2cover.github.io/source/tutorials/headland_generator.html)**: a band along the field boundary and around each void that is kept free for turning.
+2. **[Decomposition](https://fields2cover.github.io/source/tutorials/decomposition.html)** (optional): the area inside the headland is split into simpler cells.
+3. **[Swaths](https://fields2cover.github.io/source/tutorials/swath_generator.html)**: parallel passes, one operation width apart, that cover the area inside the headland.
+4. **[Route](https://fields2cover.github.io/source/tutorials/route_planning.html)**: the order in which the swaths are driven.
+5. **[Path](https://fields2cover.github.io/source/tutorials/path_planning.html)**: the drivable path through the route, with turns that respect the robot's turning radius.
+
+Each stage links to its [Fields2Cover tutorial](https://fields2cover.github.io/source/tutorials.html), which explains the stage and its options in more detail.
 
 <figure markdown="span">
   ![The planning stages on one field](assets/coverage_stages.png){ width="100%" }
@@ -132,7 +134,7 @@ Swaths are always generated.
 Each stage is configured by a mode message: `headland_mode`, `decomp_mode`, `swath_mode`, `route_mode` and `path_mode`.
 A stage whose `mode` is left unset (`"UNKNOWN"`, the message default) uses the server's `default_` parameters.
 Once you set a mode, the server reads all the fields of that message from the request, so fill them in as well.
-In `swath_mode`, set `mode`, together with `objective` for `BRUTE_FORCE` or `best_angle` for `SET_ANGLE`.
+In `swath_mode`, set `mode`, together with `objective` for `BRUTE_FORCE` or `best_angle` for `SET_ANGLE`. The Fields2Cover [objective functions](https://fields2cover.github.io/source/tutorials/objective_functions.html) tutorial describes each objective.
 In `path_mode`, set both `mode` and `continuity_mode`: if either is unset, the whole path mode falls back to the defaults without a warning.
 `row_swath_mode` belongs to the row coverage server; setting it here rejects the request.
 
@@ -254,7 +256,7 @@ The plan on the right comes from this goal setup in the client above:
 
 - `decomp_mode.mode`: `TRAPEZOIDAL` draws a split line through every vertex of the field. `BOUSTROPHEDON` only splits at the vertices where the line reaches into the field on both sides, which gives fewer, larger cells.
 - `decomp_mode.split_angle`: the direction of the split lines in radians, where 0 is along the x axis. 0 in the request uses `default_decomp_split_angle`; to split along the x axis when that default is not 0, use π, which gives the same lines.
-- `route_headland_width`: the width of the corridor kept free along the borders between neighboring cells, to travel from one cell to the next. 0 uses the operation width. The corridor is taken from the smaller of the two cells, and only carved when `generate_headland` is `true`.
+- `route_headland_width`: the width of the corridor kept free along the borders between neighboring cells, to travel from one cell to the next. 0 uses the operation width. The corridor is taken from the smaller of the two cells, and only carved when `generate_headland` is `true`. Fields2Cover carves it with `CorridorHL`, see its [headland](https://fields2cover.github.io/source/tutorials/headland_generator.html) and [decomposition](https://fields2cover.github.io/source/tutorials/decomposition.html) tutorials.
 
 <figure markdown="span">
   ![BOUSTROPHEDON and TRAPEZOIDAL decomposition of the same field](assets/coverage_decomp_methods.png){ width="100%" }
@@ -273,7 +275,7 @@ Keep in mind:
 
 ## Ordering Swaths with TSP
 
-Setting `route_mode.mode` to `TSP` orders the swaths by solving a traveling salesman problem with OR-Tools, through Fields2Cover.
+Setting `route_mode.mode` to `TSP` orders the swaths by solving a traveling salesman problem with OR-Tools, through Fields2Cover's [route planner](https://fields2cover.github.io/source/tutorials/route_planning.html).
 Swaths that are far apart are connected along the inner edge of the headland, which keeps the connections inside the field even when the field is not convex.
 The other fields of `route_mode` tune the solver:
 
