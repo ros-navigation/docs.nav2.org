@@ -17677,6 +17677,56 @@ SUVORK5CYII=
 </li>
       
         <li class="md-nav__item">
+  <a href="#approachnotifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ApproachNotifier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ApproachNotifier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approach_topic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_topic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach_tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_tag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach_radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#timemarker" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -22432,6 +22482,56 @@ SUVORK5CYII=
 </li>
       
         <li class="md-nav__item">
+  <a href="#approachnotifier" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ApproachNotifier
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ApproachNotifier">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#approach_topic" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_topic
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach_tag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_tag
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#approach_radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_radius
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#timemarker" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -22630,7 +22730,7 @@ There's also a tutorial <a class="autorefs autorefs-internal" href="../../../../
 <p>There are also several locations for customization using plugins:</p>
 <ul>
 <li>Edge Scorer: Enables custom scoring functions for edges based on arbitrary user-defined semantic information and the chosen optimization criteria(s).</li>
-<li>Route Operation: Execute a user-defined action when entering or leaving a route edge or achieving a node, including use of node and edge semantic information,</li>
+<li>Route Operation: Execute a user-defined action when entering or leaving a route edge, achieving a node, or approaching a node ahead on the route, including use of node and edge semantic information,</li>
 <li>Route Graph Parser: Parse graph files using the chosen format (e.g. geoJSON, OpenStreetMap, etc.) and convert them into the internal graph representation.</li>
 </ul>
 <p>See the package's README file for additional information such as performance metrics, design, advice, and graph formatting.</p>
@@ -23106,6 +23206,34 @@ If it is blocked, it sets the edge blocked as blocked for rerouting around the b
 <dt>Type: <code>bool</code> Default: <code>true</code></dt>
 <dd>
 <p>Whether to reroute on collision or exit the tracking task as a failure when future collision is detected.</p>
+</dd>
+</dl>
+<h2 id="approachnotifier">ApproachNotifier<a class="headerlink" href="#approachnotifier" title="Permanent link"></a></h2>
+<p>This route operation will publish a node ahead on the route when the robot comes within its approach radius, before the node is achieved, so that other systems may prepare for the robot's arrival (e.g. call an elevator, request a traffic lock).
+Only nodes with the <code>approach_tag</code> metadata key set to <code>true</code> are notified.
+The distance is measured along the route rather than in a straight line, so a node right after a turn is notified before the robot reaches the turn.</p>
+<p>Each approach to a node is notified once and is reported in the tracking feedback's <code>operations_triggered</code>.
+A node is notified again only after it is achieved and approached once more, or when a new route (e.g. a reroute) is computed while the robot is outside its approach radius.
+Cancelling and sending a new goal while still within the approach radius of a notified node does not notify it again.</p>
+<h3 id="approach_topic"><strong><code>approach_topic</code></strong><a class="headerlink" href="#approach_topic" title="Permanent link"></a></h3>
+<dl>
+<dt>Type: <code>string</code> Default: <code>"approached_node"</code></dt>
+<dd>
+<p>The topic to publish approached nodes to, as <code>nav2_msgs/RouteNode</code>.</p>
+</dd>
+</dl>
+<h3 id="approach_tag"><strong><code>approach_tag</code></strong><a class="headerlink" href="#approach_tag" title="Permanent link"></a></h3>
+<dl>
+<dt>Type: <code>string</code> Default: <code>"notify_on_approach"</code></dt>
+<dd>
+<p>The graph node metadata key to look for nodes to notify the approach of. Nodes are notified if it is set to <code>true</code>.</p>
+</dd>
+</dl>
+<h3 id="approach_radius"><strong><code>approach_radius</code></strong><a class="headerlink" href="#approach_radius" title="Permanent link"></a></h3>
+<dl>
+<dt>Type: <code>double</code> Default: <code>3.0</code></dt>
+<dd>
+<p>The distance along the route from a node (m) within which it is considered approached. Should be larger than <code>radius_to_achieve_node</code> for the notification to arrive before the node is achieved.</p>
 </dd>
 </dl>
 <h2 id="timemarker">TimeMarker<a class="headerlink" href="#timemarker" title="Permanent link"></a></h2>

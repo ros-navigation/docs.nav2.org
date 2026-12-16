@@ -19865,6 +19865,17 @@ SUVORK5CYII=
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#route-operations-triggered-on-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route Operations Triggered on Approach
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -21126,6 +21137,17 @@ SUVORK5CYII=
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#route-operations-triggered-on-approach" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route Operations Triggered on Approach
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -21485,6 +21507,31 @@ in overrides/partials/header.html -->
 <h3 id="compositeprogresschecker">CompositeProgressChecker<a class="headerlink" href="#compositeprogresschecker" title="Permanent link"></a></h3>
 <p><a href="https://github.com/ros-navigation/navigation2/pull/6902">PR #6902</a> adds the <a class="autorefs autorefs-internal" href="../../configuration_guide/core_servers/controller_server/controller_server_plugins/composite_progress_checker/#composite-progress-checker">CompositeProgressChecker</a> (<code>nav2_controller::CompositeProgressChecker</code>), a progress checker plugin that runs several nested progress checker plugins at once: the robot is making progress only if all of them report progress.</p>
 <p>It allows, for instance, a short-term check to be paired with a long-term one (a larger distance over a longer time), to catch a robot that keeps moving without going anywhere. Existing configurations require no changes.</p>
+<h3 id="route-operations-triggered-on-approach">Route Operations Triggered on Approach<a class="headerlink" href="#route-operations-triggered-on-approach" title="Permanent link"></a></h3>
+<p><a href="https://github.com/ros-navigation/navigation2/pull/6665">PR #6665</a> adds the <code>RouteOperationType::ON_APPROACH</code> route operation type, for operations triggered when the robot approaches a node ahead on the route, before it is achieved (e.g. pre-calling an elevator, requesting a traffic lock).
+The operations manager measures the distance along the route to each node ahead and calls <code>perform()</code> once per approach, with the node, the edge leading into it and the node's metadata.</p>
+<p><code>RouteOperation</code> gains two virtual methods for <code>ON_APPROACH</code> operations:</p>
+<ul>
+<li><code>approachRadius()</code>: the largest distance along the route within which the operation may consider a node approached. It must be overridden by <code>ON_APPROACH</code> operations, else the operation throws when loaded.</li>
+<li><code>isApproaching(node, route_dist)</code>: whether the operation considers a node ahead approached, given the distance along the route to it. Defaults to <code>false</code>.</li>
+</ul>
+<p>It also adds the <code>nav2_route::ApproachNotifier</code> route operation, configured in the <a class="autorefs autorefs-internal" href="../../configuration_guide/core_servers/route_server/configuring_route_server/#route-server">Route Server</a>, which publishes nodes with the <code>notify_on_approach</code> metadata set to <code>true</code> as <code>nav2_msgs/RouteNode</code> when approached:</p>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-4-1"><span class="p">{</span>
+</span><span id="__span-4-2"><span class="w">  </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Feature"</span><span class="p">,</span>
+</span><span id="__span-4-3"><span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+</span><span id="__span-4-5"><span class="w">    </span><span class="nt">"frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"map"</span><span class="p">,</span>
+</span><span id="__span-4-6"><span class="w">    </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-7"><span class="w">      </span><span class="nt">"notify_on_approach"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+</span><span id="__span-4-8"><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-4-9"><span class="w">  </span><span class="p">},</span>
+</span><span id="__span-4-10"><span class="w">  </span><span class="nt">"geometry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-11"><span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Point"</span><span class="p">,</span>
+</span><span id="__span-4-12"><span class="w">    </span><span class="nt">"coordinates"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">1.0</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0</span><span class="p">]</span>
+</span><span id="__span-4-13"><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-4-14"><span class="p">}</span>
+</span></code></pre></div>
+<p>Existing configurations and route operations require no changes.</p>
 
 
 
