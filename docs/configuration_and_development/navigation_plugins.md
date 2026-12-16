@@ -460,6 +460,7 @@ For tutorials on creating your own plugins, please see:
 | TimeMarker       | Steve Macenski | Records the traversal time for an edge in the edge's metadata.               |
 | ReroutingService | Steve Macenski | Triggers a rereoute from an external server.                                 |
 | TriggerEvent     | Steve Macenski | Triggers an event based on a configurable server name.                       |
+| ApproachNotifier | Suad Shabaj    | Publishes tagged nodes when approached along the route, before achievement.  |
 
 </div>
 

@@ -14,7 +14,7 @@ There's also a tutorial [SWAGGER Route Graph Generation][swagger-route-graph-gen
 There are also several locations for customization using plugins:
 
 - Edge Scorer: Enables custom scoring functions for edges based on arbitrary user-defined semantic information and the chosen optimization criteria(s).
-- Route Operation: Execute a user-defined action when entering or leaving a route edge or achieving a node, including use of node and edge semantic information,
+- Route Operation: Execute a user-defined action when entering or leaving a route edge, achieving a node, or approaching a node ahead on the route, including use of node and edge semantic information,
 - Route Graph Parser: Parse graph files using the chosen format (e.g. geoJSON, OpenStreetMap, etc.) and convert them into the internal graph representation.
 
 See the package's README file for additional information such as performance metrics, design, advice, and graph formatting.
@@ -454,6 +454,34 @@ Type: `int` Default: `1`
 Type: `bool` Default: `true`
 
 :   Whether to reroute on collision or exit the tracking task as a failure when future collision is detected.
+
+## ApproachNotifier
+
+This route operation will publish a node ahead on the route when the robot comes within its approach radius, before the node is achieved, so that other systems may prepare for the robot's arrival (e.g. call an elevator, request a traffic lock).
+Only nodes with the `approach_tag` metadata key set to `true` are notified.
+The distance is measured along the route rather than in a straight line, so a node right after a turn is notified before the robot reaches the turn.
+
+Each approach to a node is notified once and is reported in the tracking feedback's `operations_triggered`.
+A node is notified again only after it is achieved and approached once more, or when a new route (e.g. a reroute) is computed while the robot is outside its approach radius.
+Cancelling and sending a new goal while still within the approach radius of a notified node does not notify it again.
+
+### **`approach_topic`**
+
+Type: `string` Default: `"approached_node"`
+
+:   The topic to publish approached nodes to, as `nav2_msgs/RouteNode`.
+
+### **`approach_tag`**
+
+Type: `string` Default: `"notify_on_approach"`
+
+:   The graph node metadata key to look for nodes to notify the approach of. Nodes are notified if it is set to `true`.
+
+### **`approach_radius`**
+
+Type: `double` Default: `3.0`
+
+:   The distance along the route from a node (m) within which it is considered approached. Should be larger than `radius_to_achieve_node` for the notification to arrive before the node is achieved.
 
 ## TimeMarker
 
