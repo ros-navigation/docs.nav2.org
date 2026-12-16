@@ -44,6 +44,10 @@ elif result == TaskResult.FAILED:
     print('Goal failed!')
 ```
 
+**Rolling — Navigation feedback and ETA**
+
+Use `feedback.estimated_time_remaining` to display the estimated time of arrival (ETA). A zero ETA can mean no estimate was computed because the robot was moving too slowly or too little of the path remained. A zero ETA alone doesn’t tell you whether the goal was reached. For a task you started, use `nav.isTaskComplete()` to check when it finishes and `nav.getResult()` to find out whether it succeeded, failed, or was canceled.
+
 ## Commander API
 
 The methods provided by the basic navigator are shown below, with inputs and expected returns.
