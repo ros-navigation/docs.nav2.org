@@ -64,6 +64,32 @@ virtual double getRemainingPathLength() = 0;
 
 Subclasses of `FeasiblePathHandler` that access the protected `global_plan_up_to_constraint_` member directly must be updated, as it is now a `PrunablePath`.
 
+### Pluggable Docking Controllers
+
+[PR #6929](https://github.com/ros-navigation/navigation2/pull/6929) makes the Docking Server's controller a plugin. Controllers are loaded from the new `controllers` parameter and each dock plugin selects the one it docks and undocks with using `<dock_name>.controller`, so docks with different requirements can use differently configured controllers. See [Docking Server][docking-server] for the parameters.
+
+`controllers` defaults to `["controller"]`, loaded as `opennav_docking::GracefulController`, so existing `controller.*` configurations of the control law and its collision projection keep working. The parameters that are shared by all controllers have moved to the `controller_manager` namespace. The old names are deprecated, but are still read with a warning:
+
+| Old                                              | New                                                      |
+|--------------------------------------------------|----------------------------------------------------------|
+| `controller.use_collision_detection`             | `controller_manager.use_collision_detection`             |
+| `controller.costmap_topic`                       | `controller_manager.costmap_topic`                       |
+| `controller.footprint_topic`                     | `controller_manager.footprint_topic`                     |
+| `controller.transform_tolerance`                 | `controller_manager.transform_tolerance`                 |
+| `controller.rotate_to_heading_angular_vel`       | `controller_manager.rotate_to_heading_angular_vel`       |
+| `controller.rotate_to_heading_max_angular_accel` | `controller_manager.rotate_to_heading_max_angular_accel` |
+
+When `controllers` is set to anything other than the default, each controller must set its `plugin`. When more than one controller is loaded, every dock plugin must set its `controller`, otherwise the server fails to configure.
+
+For code that builds against `opennav_docking`:
+
+- `opennav_docking::Controller` is renamed to `opennav_docking::ControllerManager` and `opennav_docking/controller.hpp` to `opennav_docking/controller_manager.hpp`.
+- The `controller` CMake target and library are renamed to `controller_manager`.
+- `computeVelocityCommand()` is replaced by `computeCommandToPose()`, which takes the dock type, returns the `Twist` and throws `nav2_core::FailedToControl` when the trajectory is in collision.
+- `DockingServer::resetApproach()` and `DockingServer::getCommandToPose()` take the dock type as a new argument.
+
+New docking controllers implement the `opennav_docking_core::Controller` interface, for which `opennav_docking_core` now depends on `nav2_costmap_2d`.
+
 ## Default BT Updates
 
 ### Recovery retries reset after navigation progress
