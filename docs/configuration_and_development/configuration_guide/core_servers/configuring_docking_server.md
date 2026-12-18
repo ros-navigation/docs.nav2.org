@@ -6,6 +6,7 @@ The Docking Server in `opennav_docking` implements a server for docking and undo
 This can be from Charging stations (i.e. docks) or non-charging docking locations such as the end of a conveyor belt or a pallet.
 It uses plugin *dock* implementations for a particular platform to enable the framework to generalize to robots of many different kinematic models, charging methods, sensor modalities, charging-type, and so on.
 It can also handle a database of many different docking locations and dock models to handle a heterogeneous environment.
+The *controllers* that drive the robot into and out of a dock are plugins as well, so each type of dock can use its own controller.
 This task server is designed be called by an application BT or autonomy application to dock once completed with tasks or battery is low – not within the navigate-to-pose action itself (though *undock* may be called from inside navigate actions!).
 
 Thanks to NVIDIA for sponsoring this Docking Server package!
@@ -138,116 +139,135 @@ Type: `bool` Default: `true`
 
 :   Whether to allow QoS profiles to be overwritten with parameterized values.
 
-### **`controller.k_phi`**
+### **`controllers`**
 
-Type: `double` Default: `3.0`
+Type: `vector<string>` Default: `["controller"]`
 
-:   Ratio of the rate of change of angle relative to distance from the target. Much be `> 0`.
+:   A set of docking controller plugins to load. Each controller is configured under its own name. The names must be unique and the list must not be empty, otherwise the server fails to configure.
 
-### **`controller.k_delta`**
+### **`<controller_name>.plugin`**
 
-Type: `double` Default: `2.0`
+Type: `string` Default: `"opennav_docking::GracefulController"` for `controller`, else `N/A`
 
-:   Higher values result in converging to the target more quickly.
+:   The plugin type of a controller in `controllers`. It only has a default when `controllers` is left as `["controller"]`.
 
-### **`controller.beta`**
-
-Type: `double` Default: `0.4`
-
-:   Parameter to reduce linear velocity proportional to path curvature. Increasing this linearly reduces the velocity (`v(t) = v_max / (1 + beta * |curv|^lambda)`).
-
-### **`controller.lambda`**
-
-Type: `double` Default: `2.0`
-
-:   Parameter to reduce linear velocity proportional to path curvature. Increasing this exponentially reduces the velocity (`v(t) = v_max / (1 + beta * |curv|^lambda)`).
-
-### **`controller.v_linear_min`**
-
-Type: `double` Default: `0.1`
-
-:   Minimum velocity for approaching dock.
-
-### **`controller.v_linear_max`**
-
-Type: `double` Default: `0.24`
-
-:   Maximum velocity for approaching dock.
-
-### **`controller.v_angular_max`**
-
-Type: `double` Default: `0.75`
-
-:   Maximum angular velocity for approaching dock.
-
-### **`controller.slowdown_radius`**
-
-Type: `double` Default: `0.25`
-
-:   Radius to end goal to commense slow down.
-
-### **`controller.deceleration_max`**
-
-Type: `double` Default: `2.5`
-
-:   Maximum deceleration (m/s²) used to compute a velocity limit based on distance to the goal.
-
-### **`controller.rotate_to_heading_angular_vel`**
+### **`controller_manager.rotate_to_heading_angular_vel`**
 
 Type: `double` Default: `1.0`
 
 :   Angular velocity (rad/s) to rotate to the goal heading when `rotate_to_dock` is enabled.
 
-### **`controller.rotate_to_heading_max_angular_accel`**
+### **`controller_manager.rotate_to_heading_max_angular_accel`**
 
 Type: `double` Default: `3.2`
 
 :   Maximum angular acceleration (rad/s^2) to rotate to the goal heading when `rotate_to_dock` is enabled.
 
-### **`controller.use_collision_detection`**
+### **`controller_manager.use_collision_detection`**
 
 Type: `bool` Default: `true`
 
 :   Whether to use collision detection to avoid obstacles.
 
-### **`controller.costmap_topic`**
+### **`controller_manager.costmap_topic`**
 
 Type: `string` Default: `"local_costmap/costmap_raw"`
 
 :   Raw costmap topic for collision checking.
 
-### **`controller.footprint_topic`**
+### **`controller_manager.footprint_topic`**
 
 Type: `string` Default: `"local_costmap/published_footprint"`
 
 :   Topic for footprint in the costmap frame.
 
-### **`controller.transform_tolerance`**
+### **`controller_manager.transform_tolerance`**
 
 Type: `double` Default: `0.1`
 
 :   Time with which to post-date the transform that is published, to indicate that this transform is valid into the future.
 
-### **`controller.projection_time`**
+    Note
+    :   The `controller_manager.*` parameters were previously named `controller.*`. The old names are deprecated, but are still read.
+
+    Note
+    :   `dock_plugins` and either `docks` or `dock_database` are required.
+
+## GracefulController Parameters
+
+Graceful Controller is the provided docking controller plugin, which is loaded as `controller` by default. `<controller_name>` is the name of the controller in `controllers`, so the default controller is configured with `controller.*`.
+
+### **`<controller_name>.k_phi`**
+
+Type: `double` Default: `3.0`
+
+:   Ratio of the rate of change of angle relative to distance from the target. Must be `> 0`.
+
+### **`<controller_name>.k_delta`**
+
+Type: `double` Default: `2.0`
+
+:   Higher values result in converging to the target more quickly.
+
+### **`<controller_name>.beta`**
+
+Type: `double` Default: `0.4`
+
+:   Parameter to reduce linear velocity proportional to path curvature. Increasing this linearly reduces the velocity (`v(t) = v_max / (1 + beta * |curv|^lambda)`).
+
+### **`<controller_name>.lambda`**
+
+Type: `double` Default: `2.0`
+
+:   Parameter to reduce linear velocity proportional to path curvature. Increasing this exponentially reduces the velocity (`v(t) = v_max / (1 + beta * |curv|^lambda)`).
+
+### **`<controller_name>.v_linear_min`**
+
+Type: `double` Default: `0.1`
+
+:   Minimum velocity for approaching dock.
+
+### **`<controller_name>.v_linear_max`**
+
+Type: `double` Default: `0.24`
+
+:   Maximum velocity for approaching dock.
+
+### **`<controller_name>.v_angular_max`**
+
+Type: `double` Default: `0.75`
+
+:   Maximum angular velocity for approaching dock.
+
+### **`<controller_name>.slowdown_radius`**
+
+Type: `double` Default: `0.25`
+
+:   Radius to end goal to commense slow down.
+
+### **`<controller_name>.deceleration_max`**
+
+Type: `double` Default: `2.5`
+
+:   Maximum deceleration (m/s²) used to compute a velocity limit based on distance to the goal.
+
+### **`<controller_name>.projection_time`**
 
 Type: `double` Default: `1.0`
 
 :   Time to look ahead for collisions (s).
 
-### **`controller.simulation_time_step`**
+### **`<controller_name>.simulation_time_step`**
 
 Type: `double` Default: `0.1`
 
 :   Time step for projections (s).
 
-### **`controller.dock_collision_threshold`**
+### **`<controller_name>.dock_collision_threshold`**
 
 Type: `double` Default: `0.3`
 
 :   Distance (m) from the dock pose to ignore collisions, i.e. the robot will not check for collisions within this distance from the dock pose, as the robot will make contact with the dock. Set to `0.0` when physical contact is not made with a dock.
-
-    Note
-    :   `dock_plugins` and either `docks` or `dock_database` are required.
 
 ## SimpleChargingDock Parameters
 
@@ -400,6 +420,15 @@ Type: `bool` Default: `false`
     Note
     :   This parameter is only valid when the `dock_direction` is set to `"backward"`.
 
+### **`<dock_name>.controller`**
+
+Type: `string` Default: `""`
+
+:   The controller in `controllers` used to dock and undock with this dock plugin. It may be left empty when only one controller is loaded, otherwise it is required.
+
+    Note
+    :   This parameter is read by the Docking Server for every dock plugin in `dock_plugins`, not only Simple Charging Dock.
+
 ## Example
 
 ```yaml
@@ -451,7 +480,18 @@ docking_server:
       pose: [0.0, 0.0, 0.0]
       id: 'c67f50cb-e152-4720-85cc-5eb20bd85ce8'
 
+    controller_manager:
+      rotate_to_heading_angular_vel: 1.0
+      rotate_to_heading_max_angular_accel: 3.2
+      use_collision_detection: true
+      costmap_topic: "local_costmap/costmap_raw"
+      footprint_topic: "local_costmap/published_footprint"
+      transform_tolerance: 0.1
+
+    # Docking controllers
+    controllers: ['controller']
     controller:
+      plugin: 'opennav_docking::GracefulController'
       k_phi: 3.0
       k_delta: 2.0
       v_linear_min: 0.15
@@ -459,13 +499,29 @@ docking_server:
       v_angular_max: 0.75
       slowdown_radius: 0.25
       deceleration_max: 2.5
-      rotate_to_heading_angular_vel: 1.0
-      rotate_to_heading_max_angular_accel: 3.2
-      use_collision_detection: true
-      costmap_topic: "local_costmap/costmap_raw"
-      footprint_topic: "local_costmap/published_footprint"
-      transform_tolerance: 0.1
       projection_time: 1.0
       simulation_time_step: 0.1
       dock_collision_threshold: 0.3
+```
+
+To use differently configured controllers for different docks, list them in `controllers` and set the `controller` of each dock plugin:
+
+```yaml
+docking_server:
+  ros__parameters:
+    dock_plugins: ['charging_dock', 'conveyor_dock']
+    charging_dock:
+      plugin: 'opennav_docking::SimpleChargingDock'
+      controller: 'controller'
+    conveyor_dock:
+      plugin: 'opennav_docking::SimpleNonChargingDock'
+      controller: 'slow_controller'
+
+    controllers: ['controller', 'slow_controller']
+    controller:
+      plugin: 'opennav_docking::GracefulController'
+      v_linear_max: 0.25
+    slow_controller:
+      plugin: 'opennav_docking::GracefulController'
+      v_linear_max: 0.1
 ```
