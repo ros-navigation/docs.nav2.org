@@ -8,6 +8,7 @@ nav:
   - Voxel Layer Parameters: costmap_plugins/voxel.md
   - Range Sensor Parameters: costmap_plugins/range.md
   - Denoise Layer Parameters: costmap_plugins/denoise.md
+  - Enclosure Layer Parameters: costmap_plugins/enclosure.md
   - Plugin Container Layer Parameters: costmap_plugins/plugin_container/plugin_container.md
   - Keepout Filter Parameters: costmap_filters/keepout_filter.md
   - Speed Filter Parameters: costmap_filters/speed_filter.md
