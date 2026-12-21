@@ -288,6 +288,13 @@ When the `plugins` parameter is not overridden, the following default plugins ar
 
     [:octicons-arrow-right-24: Go][denoise-layer-parameters]
 
+- :material-vector-square: **Enclosure Layer**
+
+    ---
+    Sizes the costmap to an operational area.
+
+    [:octicons-arrow-right-24: Go][enclosure-layer-parameters]
+
 - :material-layers: **Plugin Container Layer**
 
     ---
