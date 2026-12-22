@@ -1,6 +1,6 @@
-# Navigating with a Route Corridor { #navigating-with-a-route-corridor }
+# Navigating with Route Corridor { #navigating-with-a-route-corridor }
 
-The **Route Corridor Layer** is a costmap plugin developed for ROS 2 Navigation2 (Nav2) that aims to restrict local trajectory planning when a robot follows a predefined route graph.
+The **Route Corridor Layer** is a costmap plugin developed for ROS 2 Nav2 that aims to restrict local trajectory planning when a robot follows a predefined route graph.
 
 In conventional route-based navigation, the Route Server computes a path along the route graph. However, the local controller may generate trajectories that deviate significantly from the intended route when avoiding obstacles or optimizing motion. This can be undesirable in structured environments such as warehouses, factories, and autonomous transportation systems, where robots are expected to remain within designated lanes or operating areas.
 ![alt text](assets/route_corridor_warehouse.gif)
@@ -70,7 +70,7 @@ Append `headless:=False` to the launch command to see Gazebo alongside RViz.
 2. Enable **Local Costmap**. To see the local plan add a **Path** display for `/controller_server/optimal_path` and set **Pose Style** to **Arrows**. You can define the local planner to be different in nav2_params.yaml.
 3. Once Nav2 is active, use **Nav2 Goal** to give it a goal near node **12**.
 
-The local plan curves around the box, allowing the TurtleBot3 to pass it while remaining within the corridor. If the obstacle is too close to the route, it should trigger replanning or cause the navigation goal to be aborted. 
+The local plan curves around the box, allowing the TurtleBot3 to pass it while remaining within the corridor. If the obstacle is too close to the route, it should trigger replanning or cause the navigation goal to be aborted.
 
 ![alt text](assets/local_planner_with_route_corridor.gif)
 
