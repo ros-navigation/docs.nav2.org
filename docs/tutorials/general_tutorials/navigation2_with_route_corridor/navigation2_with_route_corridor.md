@@ -25,21 +25,6 @@ bt_navigator:
     default_nav_to_pose_bt_xml: "$(find-pkg-share nav2_bt_navigator)/behavior_trees/navigate_with_route_tracking_w_recovery.xml"
 ```
 
-### Adjust the local costmap frame (optional)
-
-The local costmap uses `odom` by default. On each local costmap update, the Route Corridor Layer transforms the route from `map` to `odom` using the latest available transform.
-Depending on your localization method and how often it updates the `map` → `odom` transform, the local corridor may appear to jitter relative to the global corridor in RViz.
-
-If you see this jitter, try changing `global_frame` from `odom` to `map` in the existing local costmap section of `nav2_bringup/params/nav2_params.yaml`.
-This puts both corridors in the same frame.
-
-```yaml
-local_costmap:
-  local_costmap:
-    ros__parameters:
-      global_frame: map
-```
-
 ### Add an obstacle in Gazebo
 
 The demo adds a small blue box near the route graph, the box leaves enough room for the TurtleBot3 to pass on the south side.
@@ -66,9 +51,9 @@ ros2 launch nav2_bringup tb3_simulation_launch.py use_route_corridor:=True
 The launch file loads the sandbox map and `turtlebot3_graph.geojson`, then opens RViz.
 Append `headless:=False` to the launch command to see Gazebo alongside RViz.
 
-1. Use **2D Pose Estimate** in RViz to set the robot's initial pose.
-2. Enable **Local Costmap**. To see the local plan add a **Path** display for `/controller_server/optimal_path` and set **Pose Style** to **Arrows**. You can define the local planner to be different in nav2_params.yaml.
-3. Once Nav2 is active, use **Nav2 Goal** to give it a goal near node **12**.
+1. Use 2D Pose Estimate in RViz to set the robot's initial pose.
+2. Enable Local Costmap. To see the local plan add a Path display for `/controller_server/optimal_path` and set Pose Style to Arrows. You can define the local planner to be different in nav2_params.yaml.
+3. Once Nav2 is active, use Nav2 Goal to give it a goal near node 12.
 
 The local plan curves around the box, allowing the TurtleBot3 to pass it while remaining within the corridor. If the obstacle is too close to the route, it should trigger replanning or cause the navigation goal to be aborted.
 
