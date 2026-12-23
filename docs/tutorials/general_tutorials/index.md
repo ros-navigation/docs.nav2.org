@@ -172,6 +172,13 @@ Nav2 Tutorials
 
     [:octicons-arrow-right-24: Go][route-server-tools]
 
+- :material-routes: **Navigating with a Route Corridor**
+
+    ---
+    Compare how a TurtleBot3 avoids an obstacle with and without a route corridor.
+
+    [:octicons-arrow-right-24: Go][navigating-with-a-route-corridor]
+
 - :material-vector-polygon: **Navigating with Vector Objects**
 
     ---
