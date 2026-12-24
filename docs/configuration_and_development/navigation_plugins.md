@@ -289,6 +289,9 @@ For tutorials on creating your own plugins, please see:
 | [Validate Path][]                                                      | Joshua Wallace                 | Checks if a path is valid by making sure there are no LETHAL obstacles along the path.                                     |
 | [Check Stop Status][]                                                  | Tony Najjar                    | Checks if robot is stopped for a duration                                                                                  |
 | [Check Pose Occupancy][]                                               | Maurice Alexander Purnawan     | Checks if a pose is occupied.                                                                                              |
+| [Pop Next Aligned Route Edges Action][]                                | Ola Ghattas                    | Outputs a route's edges one group of aligned edges at a time                                                               |
+| [Route To Path Action][]                                               | Ola Ghattas                    | Creates a path along straight lines between a route's nodes                                                                |
+| [Compute Relative Heading Action][]                                    | Ola Ghattas                    | Computes the shortest signed angle from the robot's heading to a target heading                                            |
 
 </div>
 
@@ -342,6 +345,9 @@ For tutorials on creating your own plugins, please see:
 [Validate Path]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/action/validate_path_action.cpp
 [Check Stop Status]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/action/check_stop_status_action.cpp
 [Check Pose Occupancy]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/action/check_pose_occupancy_action.cpp
+[Pop Next Aligned Route Edges Action]: https://github.com/ros-navigation/navigation2/blob/main/nav2_behavior_tree/plugins/action/pop_next_aligned_route_edges_action.cpp
+[Route To Path Action]: https://github.com/ros-navigation/navigation2/blob/main/nav2_behavior_tree/plugins/action/route_to_path_action.cpp
+[Compute Relative Heading Action]: https://github.com/ros-navigation/navigation2/blob/main/nav2_behavior_tree/plugins/action/compute_relative_heading_action.cpp
 
 <div class="center-table" markdown>
 
@@ -366,6 +372,7 @@ For tutorials on creating your own plugins, please see:
 | [Are Poses Near Condition][]                                       | Steve Macenski                 | Checks if 2 poses are nearby to each other.                                                                        |
 | [Is Goal Nearby Condition][]                                       | Jakub Chudziński               | Checks if the robot is near the goal based on remaining path length.                                               |
 | [Is Within Path Tracking Bounds Condition][]                       | Berkan Tali                    | Checks if the robot is within bounds for path tracking.                                                            |
+| [Route Changed Condition][]                                        | Ola Ghattas                    | Checks if the route has changed since the followed route was taken from it.                                        |
 
 </div>
 
@@ -388,6 +395,7 @@ For tutorials on creating your own plugins, please see:
 [Are Poses Near Condition]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/condition/are_poses_near_condition.cpp
 [Is Goal Nearby Condition]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/condition/is_goal_nearby_condition.cpp
 [Is Within Path Tracking Bounds Condition]: https://github.com/ros-navigation/navigation2/tree/main/nav2_behavior_tree/plugins/condition/is_within_path_tracking_bounds_condition.cpp
+[Route Changed Condition]: https://github.com/ros-navigation/navigation2/blob/main/nav2_behavior_tree/plugins/condition/route_changed_condition.cpp
 
 <div class="center-table" markdown>
 
