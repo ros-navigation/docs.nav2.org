@@ -7,5 +7,6 @@ nav:
   - Navigate To Pose and Pause Near Goal-Obstacle: trees/nav_to_pose_and_pause_near_goal_obstacle/nav_to_pose_and_pause_near_goal_obstacle.md
   - Navigate To Pose With Consistent Replanning And If Path Becomes Invalid: trees/nav_to_pose_with_consistent_replanning_and_if_path_becomes_invalid.md
   - Navigate on Route Graph with Recovery: trees/navigate_on_route_graph_w_recovery.md
+  - Navigate on Route Graph Rigidly: trees/navigate_on_route_graph_rigid/navigate_on_route_graph_rigid.md
   - Follow Dynamic Point: trees/follow_point.md
   - Odometry Calibration: trees/odometry_calibration/odometry_calibration.md

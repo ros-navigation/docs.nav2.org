@@ -94,6 +94,13 @@ All of this, and more, can be set and configured for your customized navigation 
 
     [:octicons-arrow-right-24: Go][navigate-on-route-graph-with-recovery]
 
+- :material-vector-polyline: **Navigate on Route Graph Rigidly**
+
+    ---
+    Edge-by-edge route following, turning in place at each node.
+
+    [:octicons-arrow-right-24: Go][navigate-on-route-graph-rigid]
+
 - :material-target: **Follow Dynamic Point**
 
     ---
