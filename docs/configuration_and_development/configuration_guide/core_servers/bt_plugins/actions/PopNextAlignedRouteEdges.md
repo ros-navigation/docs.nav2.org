@@ -1,7 +1,7 @@
 
 # PopNextAlignedRouteEdges { #pop-next-aligned-route-edges }
 
-Outputs the edges of a route one group at a time, for following a route edge by edge.
+Outputs the next edge, or sequence of aligned edges of the current route.
 Consecutive edges whose heading changes by at most `edge_alignment_threshold` are output together, so the robot can drive through their nodes without stopping. Set `edge_alignment_threshold` to `0` to output one edge at a time.
 The `heading` output is the heading of the first edge of the group, which can be used to turn the robot to face it before driving.
 
