@@ -167,6 +167,12 @@ Type: `double` Default: `0.6`
 
 :   The distance (m) left on the path at which to start slowing down. Should be less than the half the costmap width.
 
+### **`approach_linear_decel`**
+
+Type: `double` Default: `0.0`
+
+:   The constant deceleration (m/s^2) to slow down with on approach to the goal. The velocity is limited to `sqrt(2 * approach_linear_decel * distance left on the path)`, but never below `min_approach_linear_velocity`. Set it below the deceleration that the robot can reach. When `> 0.0`, it replaces `approach_velocity_scaling_dist`. Disabled when set to `0.0`.
+
 ### **`use_collision_detection`**
 
 Type: `bool` Default: `true`
@@ -334,6 +340,7 @@ controller_server:
       use_velocity_scaled_lookahead_dist: false
       min_approach_linear_velocity: 0.05
       approach_velocity_scaling_dist: 0.6
+      approach_linear_decel: 0.0
       use_collision_detection: true
       max_allowed_time_to_collision_up_to_carrot: 1.0
       use_regulated_linear_velocity_scaling: true

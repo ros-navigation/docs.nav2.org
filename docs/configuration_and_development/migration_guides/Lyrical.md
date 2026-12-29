@@ -240,3 +240,13 @@ It also adds the `nav2_route::ApproachNotifier` route operation, configured in t
 ```
 
 Existing configurations and route operations require no changes.
+
+### RPP Constant Deceleration on Approach to the Goal
+
+[PR #7019](https://github.com/ros-navigation/navigation2/pull/7019) adds the `approach_linear_decel` parameter to the [Regulated Pure Pursuit controller][regulated-pure-pursuit]. When set, the robot slows down towards the goal at a constant deceleration, and starts braking at the distance that its velocity requires.
+
+Previously, the velocity could only be lowered in proportion to the distance left, from `approach_velocity_scaling_dist` before the goal. The robot then brakes less and less, and creeps to the goal.
+
+The robot must see the end of the path early enough to brake: the local path should be longer than the braking distance, `velocity^2 / (2 * approach_linear_decel)`.
+
+Existing configurations require no changes, as `approach_linear_decel` defaults to `0.0` (disabled).
