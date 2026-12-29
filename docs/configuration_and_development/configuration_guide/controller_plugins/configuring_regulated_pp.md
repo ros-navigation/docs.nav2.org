@@ -171,7 +171,7 @@ Type: `double` Default: `0.6`
 
 Type: `double` Default: `0.0`
 
-:   The constant deceleration (m/s^2) to slow down with on approach to the goal. The velocity is limited to `sqrt(2 * approach_linear_decel * distance left on the path)`, but never below `min_approach_linear_velocity`. Set it below the deceleration that the robot can reach. When `> 0.0`, it replaces `approach_velocity_scaling_dist`. Disabled when set to `0.0`.
+:   The constant deceleration (m/s^2) used to slow down when approaching the goal. The velocity is limited to `sqrt(2 * approach_linear_decel * distance left on the path)`, but never below `min_approach_linear_velocity`. Set it below the deceleration that the robot can reach. When `> 0.0`, it replaces `approach_velocity_scaling_dist`. Disabled when set to `0.0`.
 
 ### **`use_collision_detection`**
 
