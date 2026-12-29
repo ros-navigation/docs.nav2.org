@@ -289,7 +289,7 @@ For tutorials on creating your own plugins, please see:
 | [Validate Path][]                                                      | Joshua Wallace                 | Checks if a path is valid by making sure there are no LETHAL obstacles along the path.                                     |
 | [Check Stop Status][]                                                  | Tony Najjar                    | Checks if robot is stopped for a duration                                                                                  |
 | [Check Pose Occupancy][]                                               | Maurice Alexander Purnawan     | Checks if a pose is occupied.                                                                                              |
-| [Pop Next Aligned Route Edges Action][]                                | Ola Ghattas                    | Outputs a route's edges one group of aligned edges at a time                                                               |
+| [Pop Next Aligned Route Edges Action][]                                | Ola Ghattas                    | Outputs the next edge, or sequence of aligned edges of a route                                                             |
 | [Route To Path Action][]                                               | Ola Ghattas                    | Creates a path along straight lines between a route's nodes                                                                |
 | [Compute Relative Heading Action][]                                    | Ola Ghattas                    | Computes the shortest signed angle from the robot's heading to a target heading                                            |
 

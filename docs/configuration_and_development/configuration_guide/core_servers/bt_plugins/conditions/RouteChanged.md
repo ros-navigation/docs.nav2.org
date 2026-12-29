@@ -1,10 +1,11 @@
 
 # RouteChanged { #route-changed }
 
-Checks if the route has changed since `followed_route` was taken from it, for example after a reroute by `ComputeAndTrackRoute`.
+Checks if the route being followed has been replaced by a different one.
+It compares the node and edge IDs of the new route (`route`) with those of the old route (`followed_route`).
 
-The node returns `SUCCESS` when `route` is not `followed_route` with some of its first edges removed.
-It returns `FAILURE` when the route is unchanged or the robot has only progressed along it, and when `route` is empty, since `ComputeAndTrackRoute` outputs an empty route when route tracking has ended.
+Returns `SUCCESS` when the new route is not a suffix of the old route, and `FAILURE` otherwise.
+An empty route means route tracking has ended, and also returns `FAILURE`.
 
 {{ render_bt_node_ports(page.title) }}
 

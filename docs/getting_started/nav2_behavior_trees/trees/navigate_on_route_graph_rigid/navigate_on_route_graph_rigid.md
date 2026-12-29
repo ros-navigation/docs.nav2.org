@@ -1,24 +1,27 @@
 # Navigate on Route Graph Rigidly { #navigate-on-route-graph-rigid }
 
-This behavior tree follows a route through a navigation graph one edge at a time.
-At each node the robot stops and turns in place to face the next edge, then drives that edge as a straight line to the next node.
+This behavior tree follows a route through a navigation graph.
+The robot rigidly follows the edges of the route graph and turns in place at nodes where the heading changes by more than `edge_alignment_threshold`.
 
 <figure markdown="span">
   ![](assets/navigate_on_route_graph_rigid.png)
 </figure>
 
-`ComputeAndTrackRoute` runs in parallel with the driving.
-It computes the route to the goal, tracks the robot's progress along it, and computes a new route when an edge of the current route is closed.
+The tree runs two branches in parallel: `ComputeAndTrackRoute`, and a loop that gets the next edges of the route, turns the robot to face the first one, and drives them.
+`ComputeAndTrackRoute` computes the route to the goal, tracks progress along it, and computes a new route when a reroute is requested.
 
-For each step, `PopNextAlignedRouteEdges` takes the next edges of the route and the heading of the first one.
-Consecutive edges whose heading changes by at most `edge_alignment_threshold` are driven together without stopping at the nodes between them.
-`RouteToPath` turns these edges into a dense straight-line path.
-`ComputeRelativeHeading` and `Spin` turn the robot in place to face the edge, and `FollowPath` then drives the path.
-If the robot does not start on the route's first node, the first step drives a straight line to it, without planning around obstacles.
+Each iteration of the loop:
 
-If turning or driving fails, for example because an obstacle is blocking the edge, the robot waits 2 seconds and tries again, up to 10 times before navigation fails.
-`RouteChanged` stops the current path as soon as `ComputeAndTrackRoute` reroutes, and the robot continues from the start of the new route.
-Navigation succeeds once all the edges of the route have been driven.
+1. `PopNextAlignedRouteEdges` outputs the next edge, or sequence of aligned edges, and the heading of the first one.
+2. `RouteToPath` converts these edges into a dense straight-line path.
+3. `ComputeRelativeHeading` and `Spin` turn the robot in place to face the first edge.
+4. `FollowPath` drives the path.
+
+If the robot does not start at the route's first node, the first path begins with a straight line to that node, without planning around obstacles.
+
+If turning or driving fails, for example because an obstacle is blocking the edge, the robot waits 2 seconds and retries. Each has up to 10 retries before navigation fails.
+If `ComputeAndTrackRoute` reroutes, `RouteChanged` interrupts the current turn or path, and the loop restarts from the first edge of the new route.
+Navigation succeeds once all edges have been driven and `ComputeAndTrackRoute` has finished.
 
 ```xml
 <root BTCPP_format="4" main_tree_to_execute="NavigateOnRouteGraphRigid">
@@ -82,7 +85,7 @@ Navigation succeeds once all the edges of the route have been driven.
 ```
 
 The GIF below shows this behavior tree in simulation.
-While the robot drives, an edge of the route ahead of it is closed.
+While the robot drives, an edge of the route ahead of it is closed and a reroute is requested.
 `ComputeAndTrackRoute` computes a new route around the closed edge, and the robot follows it along the next lane.
 
 <figure markdown="span">

@@ -243,10 +243,12 @@ Existing configurations and route operations require no changes.
 
 ### Rigid Route Following
 
-[PR #6915](https://github.com/ros-navigation/navigation2/pull/6915) adds the [Navigate on Route Graph Rigidly][navigate-on-route-graph-rigid] behavior tree, `navigate_on_route_graph_rigid.xml`, which follows a route one edge at a time: the robot turns in place at each node to face the next edge, then drives the edge as a straight line.
-It uses four new BT nodes:
+[PR #6915](https://github.com/ros-navigation/navigation2/pull/6915) adds the [Navigate on Route Graph Rigidly][navigate-on-route-graph-rigid] behavior tree (`navigate_on_route_graph_rigid.xml`).
+The robot rigidly follows the edges of the route graph and turns in place at nodes where the heading changes by more than a threshold.
 
-- [PopNextAlignedRouteEdges][pop-next-aligned-route-edges] outputs the route's edges one group at a time, grouping consecutive edges that are aligned.
+The behavior tree uses four new BT nodes:
+
+- [PopNextAlignedRouteEdges][pop-next-aligned-route-edges] outputs the next edge, or sequence of aligned edges of the route.
 - [RouteToPath][route-to-path] creates a straight-line path between a route's nodes.
 - [ComputeRelativeHeading][compute-relative-heading] computes the shortest signed angle from the robot's heading to a target heading, for use with `Spin`.
 - [RouteChanged][route-changed] checks if the route has changed, so the robot stops following an old route after a reroute.
