@@ -61,6 +61,9 @@ Consider checking out the [Groot Tutorials][groot-tutorials] tutorial for using 
 [ValidatePath][validate-path]{ .md-button .md-button--primary }
 [CheckPoseOccupancy][check-pose-occupancy]{ .md-button .md-button--primary }
 [CheckStopStatus][check-stop-status]{ .md-button .md-button--primary }
+[PopNextAlignedRouteEdges][pop-next-aligned-route-edges]{ .md-button .md-button--primary }
+[RouteToPath][route-to-path]{ .md-button .md-button--primary }
+[ComputeRelativeHeading][compute-relative-heading]{ .md-button .md-button--primary }
 
 </div>
 
@@ -87,6 +90,7 @@ Consider checking out the [Groot Tutorials][groot-tutorials] tutorial for using 
 [WouldARouteRecoveryHelp][would-a-route-recovery-help]{ .md-button .md-button--primary }
 [IsBatteryCharging][is-battery-charging]{ .md-button .md-button--primary }
 [ArePosesNear][are-poses-near]{ .md-button .md-button--primary }
+[RouteChanged][route-changed]{ .md-button .md-button--primary }
 
 </div>
 

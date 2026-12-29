@@ -50,6 +50,9 @@ nav:
     - ValidatePath: actions/ValidatePath.md
     - CheckStopStatus: actions/CheckStopStatus.md
     - CheckPoseOccupancy: actions/CheckPoseOccupancy.md
+    - PopNextAlignedRouteEdges: actions/PopNextAlignedRouteEdges.md
+    - RouteToPath: actions/RouteToPath.md
+    - ComputeRelativeHeading: actions/ComputeRelativeHeading.md
   - Condition Plugins:
     - GoalReached: conditions/GoalReached.md
     - TransformAvailable: conditions/TransformAvailable.md
@@ -70,6 +73,7 @@ nav:
     - WouldARouteRecoveryHelp: conditions/WouldARouteRecoveryHelp.md
     - IsBatteryCharging: conditions/IsBatteryCharging.md
     - ArePosesNear: conditions/ArePosesNear.md
+    - RouteChanged: conditions/RouteChanged.md
   - Control Plugins:
     - PipelineSequence: controls/PipelineSequence.md
     - RoundRobin: controls/RoundRobin.md

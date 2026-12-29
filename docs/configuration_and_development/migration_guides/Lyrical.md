@@ -240,3 +240,18 @@ It also adds the `nav2_route::ApproachNotifier` route operation, configured in t
 ```
 
 Existing configurations and route operations require no changes.
+
+### Rigid Route Following
+
+[PR #6915](https://github.com/ros-navigation/navigation2/pull/6915) adds the [Navigate on Route Graph Rigidly][navigate-on-route-graph-rigid] behavior tree (`navigate_on_route_graph_rigid.xml`).
+The robot rigidly follows the edges of the route graph and turns in place at nodes where the heading changes by more than a threshold.
+
+The behavior tree uses four new BT nodes:
+
+- [PopNextAlignedRouteEdges][pop-next-aligned-route-edges] outputs the next edge, or sequence of aligned edges of the route.
+- [RouteToPath][route-to-path] creates a straight-line path between a route's nodes.
+- [ComputeRelativeHeading][compute-relative-heading] computes the shortest signed angle from the robot's heading to a target heading, for use with `Spin`.
+- [RouteChanged][route-changed] checks if the route has changed, so the robot stops following an old route after a reroute.
+
+A demo is available in the `nav2_rigid_route_demo` package of [navigation2_tutorials](https://github.com/ros-navigation/navigation2_tutorials).
+Existing behavior trees and configurations require no changes.
