@@ -94,7 +94,7 @@ All of this, and more, can be set and configured for your customized navigation 
 
     [:octicons-arrow-right-24: Go][navigate-on-route-graph-with-recovery]
 
-- :material-vector-polyline: **Navigate on Route Graph Rigidly**
+- :material-vector-polyline: **Navigate Strictly on Route Graph**
 
     ---
     Rigidly follows the edges of the route graph, turning in place at nodes where the heading changes by more than a threshold.

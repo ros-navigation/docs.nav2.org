@@ -12,14 +12,15 @@ The tree runs `ComputeAndTrackRoute` in parallel with a loop that follows the ro
 
 In each iteration of the loop:
 
-1. `PopNextAlignedRouteEdges` outputs the next edge, or sequence of aligned edges, and the heading of the first one.
+1. `PopNextAlignedRouteEdges` outputs the next edge, or sequence of aligned edges.
 2. `RouteToPath` converts these edges into a dense straight-line path.
 3. `ComputeRelativeHeading` and `Spin` turn the robot in place to face the first edge.
 4. `FollowPath` drives the path.
 
 If the robot does not start at the route's first node, the first path begins with a straight line to that node, without planning around obstacles.
+The robot stops at the last route node rather than the goal pose, and does not plan around obstacles along the way.
 
-If turning or driving fails the robot waits 2 seconds and retries. Turning and driving are retried up to 10 times for navigation fails. 
+If turning or driving fails, the robot waits 2 seconds and retries. Turning and driving are each retried up to 10 times before navigation fails.
 If `ComputeAndTrackRoute` reroutes, `RouteChanged` interrupts the current turn or path, and the loop restarts from the first edge of the new route.
 Navigation succeeds once all edges have been driven and `ComputeAndTrackRoute` has finished.
 

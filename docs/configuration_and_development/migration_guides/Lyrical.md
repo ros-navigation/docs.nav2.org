@@ -243,7 +243,7 @@ Existing configurations and route operations require no changes.
 
 ### Rigid Route Following
 
-[PR #6915](https://github.com/ros-navigation/navigation2/pull/6915) adds the [Navigate on Route Graph Rigidly][navigate-on-route-graph-rigid] behavior tree (`navigate_on_route_graph_rigid.xml`).
+[PR #6915](https://github.com/ros-navigation/navigation2/pull/6915) adds the [Navigate Strictly on Route Graph][navigate-on-route-graph-rigid] behavior tree (`navigate_on_route_graph_rigid.xml`).
 The robot rigidly follows the edges of the route graph and turns in place at nodes where the heading changes by more than a threshold.
 
 The behavior tree uses four new BT nodes:
