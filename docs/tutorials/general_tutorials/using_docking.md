@@ -145,6 +145,7 @@ The dock poses in the map can be annotated using your favorite map editing tools
 Now that we have both a plugin for interacting with a dock and specified the locations of docks in your map, we're ready to configure the docking server.
 For this example, we're going to use the Nvidia-Segway Nova Carter Robot and you can find the source code of this demo in the `nova_carter_docking` package.
 For a full list of parameters and their descriptions, check out the [Docking Server][docking-server].
+It also describes how to load several docking controllers and assign one to each dock plugin, if your docks need to be approached differently.
 
 Below is an example configuration used by the Nova Carter robot.
 Notable is the setting of the `fixed_frame` to `odom`, not `map` in order to decouple localization error from the docking procedure.
