@@ -19,7 +19,7 @@ In each iteration of the loop:
 
 If the robot does not start at the route's first node, the first path begins with a straight line to that node, without planning around obstacles.
 
-If turning or driving fails, for example because an obstacle is blocking the edge, the robot waits 2 seconds and retries. Each has up to 10 retries before navigation fails.
+If turning or driving fails the robot waits 2 seconds and retries. Turning and driving are retried up to 10 times for navigation fails. 
 If `ComputeAndTrackRoute` reroutes, `RouteChanged` interrupts the current turn or path, and the loop restarts from the first edge of the new route.
 Navigation succeeds once all edges have been driven and `ComputeAndTrackRoute` has finished.
 
