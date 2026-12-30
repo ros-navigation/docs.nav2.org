@@ -7,7 +7,7 @@ The `heading` output is the heading of the first edge in `next_route_segment`.
 
 If `current_pose` is farther than `node_tolerance` from the route's first node, the first `next_route_segment` starts with a straight edge from `current_pose` to that node.
 
-The node keeps track of which edges it has already output, and resets when halted.
+The BT node keeps track of which edges it has already output, and resets when halted.
 If it receives a route that has changed, it starts again from the first edge of the new route. If the new route is only a suffix of the old route, it continues from the same edge.
 It returns `FAILURE` with `route_complete` set to `true` once all edges have been output.
 
