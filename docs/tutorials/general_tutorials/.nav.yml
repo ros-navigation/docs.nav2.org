@@ -14,6 +14,7 @@ nav:
   - Navigating with Speed Limits: navigation2_with_speed_filter/navigation2_with_speed_filter.md
   - Navigating with Zone Parameter Overrides: navigation2_with_zone_parameter_filter.md
   - Using Docking Server: using_docking.md
+  - Using Coverage Server: using_coverage_server/using_coverage_server.md
   - Using Rotation Shim Controller: using_shim_controller.md
   - Adding a Smoother to a BT: adding_smoother/adding_smoother.md
   - Using Collision Monitor: using_collision_monitor/using_collision_monitor.md
