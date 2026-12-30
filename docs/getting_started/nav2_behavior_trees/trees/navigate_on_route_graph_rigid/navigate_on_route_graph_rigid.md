@@ -10,7 +10,7 @@ The robot rigidly follows the edges of the route graph and turns in place at nod
 The tree runs two branches in parallel: `ComputeAndTrackRoute`, and a loop that gets the next edges of the route, turns the robot to face the first one, and drives them.
 `ComputeAndTrackRoute` computes the route to the goal, tracks progress along it, and computes a new route when a reroute is requested.
 
-Each iteration of the loop:
+In each iteration of the loop:
 
 1. `PopNextAlignedRouteEdges` outputs the next edge, or sequence of aligned edges, and the heading of the first one.
 2. `RouteToPath` converts these edges into a dense straight-line path.
