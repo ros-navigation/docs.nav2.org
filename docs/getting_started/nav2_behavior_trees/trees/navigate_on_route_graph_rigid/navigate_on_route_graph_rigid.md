@@ -1,4 +1,4 @@
-# Navigate on Route Graph Rigidly { #navigate-on-route-graph-rigid }
+# Navigate Strictly on Route Graph { #navigate-on-route-graph-rigid }
 
 This behavior tree follows a route through a navigation graph.
 The robot rigidly follows the edges of the route graph and turns in place at nodes where the heading changes by more than `edge_alignment_threshold`.
