@@ -7,7 +7,7 @@ The robot rigidly follows the edges of the route graph and turns in place at nod
   ![](assets/navigate_on_route_graph_rigid.png)
 </figure>
 
-The tree runs two branches in parallel: `ComputeAndTrackRoute`, and a loop that gets the next edges of the route, turns the robot to face the first one, and drives them.
+The tree runs `ComputeAndTrackRoute` in parallel with a loop that follows the route.
 `ComputeAndTrackRoute` computes the route to the goal, tracks progress along it, and computes a new route when a reroute is requested.
 
 In each iteration of the loop:
