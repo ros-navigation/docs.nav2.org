@@ -19876,6 +19876,17 @@ SUVORK5CYII=
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#rpp-constant-deceleration-on-approach-to-the-goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPP Constant Deceleration on Approach to the Goal
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -21148,6 +21159,17 @@ SUVORK5CYII=
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#rpp-constant-deceleration-on-approach-to-the-goal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RPP Constant Deceleration on Approach to the Goal
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -21532,6 +21554,11 @@ The operations manager measures the distance along the route to each node ahead 
 </span><span id="__span-4-14"><span class="p">}</span>
 </span></code></pre></div>
 <p>Existing configurations and route operations require no changes.</p>
+<h3 id="rpp-constant-deceleration-on-approach-to-the-goal">RPP Constant Deceleration on Approach to the Goal<a class="headerlink" href="#rpp-constant-deceleration-on-approach-to-the-goal" title="Permanent link"></a></h3>
+<p><a href="https://github.com/ros-navigation/navigation2/pull/7019">PR #7019</a> adds the <code>approach_linear_decel</code> parameter to the <a class="autorefs autorefs-internal" href="../../configuration_guide/controller_plugins/configuring_regulated_pp/#regulated-pure-pursuit">Regulated Pure Pursuit controller</a>. When set, the robot slows down towards the goal at a constant deceleration, and starts braking at the distance that its velocity requires.</p>
+<p>Previously, the velocity could only be lowered in proportion to the distance left, from <code>approach_velocity_scaling_dist</code> before the goal. The robot then brakes less and less, and creeps to the goal.</p>
+<p>The robot must see the end of the path early enough to brake: the local path should be longer than the braking distance, <code>velocity^2 / (2 * approach_linear_decel)</code>.</p>
+<p>Existing configurations require no changes, as <code>approach_linear_decel</code> defaults to <code>0.0</code> (disabled).</p>
 
 
 

@@ -18727,6 +18727,17 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
+  <a href="#approach_linear_decel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_linear_decel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#use_collision_detection" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -21202,6 +21213,17 @@ SUVORK5CYII=
 </li>
         
           <li class="md-nav__item">
+  <a href="#approach_linear_decel" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        approach_linear_decel
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#use_collision_detection" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -21731,6 +21753,13 @@ It also implements the Dynamic Window Pure Pursuit algorithm, which computes opt
 <p>The distance (m) left on the path at which to start slowing down. Should be less than the half the costmap width.</p>
 </dd>
 </dl>
+<h3 id="approach_linear_decel"><strong><code>approach_linear_decel</code></strong><a class="headerlink" href="#approach_linear_decel" title="Permanent link"></a></h3>
+<dl>
+<dt>Type: <code>double</code> Default: <code>0.0</code></dt>
+<dd>
+<p>The constant deceleration (m/s^2) used to slow down when approaching the goal. The velocity is limited to <code>sqrt(2 * approach_linear_decel * distance left on the path)</code>, but never below <code>min_approach_linear_velocity</code>. Set it below the deceleration that the robot can reach. When <code>&gt; 0.0</code>, it replaces <code>approach_velocity_scaling_dist</code>. Disabled when set to <code>0.0</code>.</p>
+</dd>
+</dl>
 <h3 id="use_collision_detection"><strong><code>use_collision_detection</code></strong><a class="headerlink" href="#use_collision_detection" title="Permanent link"></a></h3>
 <dl>
 <dt>Type: <code>bool</code> Default: <code>true</code></dt>
@@ -21917,22 +21946,23 @@ It also implements the Dynamic Window Pure Pursuit algorithm, which computes opt
 </span><span id="__span-0-35"><span class="w">      </span><span class="nt">use_velocity_scaled_lookahead_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span><span id="__span-0-36"><span class="w">      </span><span class="nt">min_approach_linear_velocity</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
 </span><span id="__span-0-37"><span class="w">      </span><span class="nt">approach_velocity_scaling_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.6</span>
-</span><span id="__span-0-38"><span class="w">      </span><span class="nt">use_collision_detection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-39"><span class="w">      </span><span class="nt">max_allowed_time_to_collision_up_to_carrot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
-</span><span id="__span-0-40"><span class="w">      </span><span class="nt">use_regulated_linear_velocity_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-41"><span class="w">      </span><span class="nt">use_fixed_curvature_lookahead</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-0-42"><span class="w">      </span><span class="nt">curvature_lookahead_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
-</span><span id="__span-0-43"><span class="w">      </span><span class="nt">use_cost_regulated_linear_velocity_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-0-44"><span class="w">      </span><span class="nt">cost_scaling_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
-</span><span id="__span-0-45"><span class="w">      </span><span class="nt">cost_scaling_gain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
-</span><span id="__span-0-46"><span class="w">      </span><span class="nt">regulated_linear_scaling_min_radius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
-</span><span id="__span-0-47"><span class="w">      </span><span class="nt">regulated_linear_scaling_min_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
-</span><span id="__span-0-48"><span class="w">      </span><span class="nt">use_rotate_to_heading</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-49"><span class="w">      </span><span class="nt">allow_reversing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-0-50"><span class="w">      </span><span class="nt">rotate_to_heading_min_angle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.785</span>
-</span><span id="__span-0-51"><span class="w">      </span><span class="nt">min_distance_to_obstacle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
-</span><span id="__span-0-52"><span class="w">      </span><span class="nt">use_dynamic_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
-</span><span id="__span-0-53"><span class="w">      </span><span class="nt">allow_obstacle_checking_beyond_goal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-38"><span class="w">      </span><span class="nt">approach_linear_decel</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+</span><span id="__span-0-39"><span class="w">      </span><span class="nt">use_collision_detection</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-40"><span class="w">      </span><span class="nt">max_allowed_time_to_collision_up_to_carrot</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+</span><span id="__span-0-41"><span class="w">      </span><span class="nt">use_regulated_linear_velocity_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-42"><span class="w">      </span><span class="nt">use_fixed_curvature_lookahead</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-43"><span class="w">      </span><span class="nt">curvature_lookahead_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
+</span><span id="__span-0-44"><span class="w">      </span><span class="nt">use_cost_regulated_linear_velocity_scaling</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-45"><span class="w">      </span><span class="nt">cost_scaling_dist</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.3</span>
+</span><span id="__span-0-46"><span class="w">      </span><span class="nt">cost_scaling_gain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+</span><span id="__span-0-47"><span class="w">      </span><span class="nt">regulated_linear_scaling_min_radius</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.9</span>
+</span><span id="__span-0-48"><span class="w">      </span><span class="nt">regulated_linear_scaling_min_speed</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.25</span>
+</span><span id="__span-0-49"><span class="w">      </span><span class="nt">use_rotate_to_heading</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-50"><span class="w">      </span><span class="nt">allow_reversing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-51"><span class="w">      </span><span class="nt">rotate_to_heading_min_angle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.785</span>
+</span><span id="__span-0-52"><span class="w">      </span><span class="nt">min_distance_to_obstacle</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.0</span>
+</span><span id="__span-0-53"><span class="w">      </span><span class="nt">use_dynamic_window</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+</span><span id="__span-0-54"><span class="w">      </span><span class="nt">allow_obstacle_checking_beyond_goal</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </span></code></pre></div>
 
 

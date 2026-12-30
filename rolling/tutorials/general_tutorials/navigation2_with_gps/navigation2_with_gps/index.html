@@ -21085,22 +21085,22 @@ This is available in ROS 2 Iron and newer.</p>
 <h2 id="tutorial-steps">Tutorial Steps<a class="headerlink" href="#tutorial-steps" title="Permanent link"></a></h2>
 <h3 id="1-setup-gazebo-world">1. Setup Gazebo World<a class="headerlink" href="#1-setup-gazebo-world" title="Permanent link"></a></h3>
 <p>To navigate using GPS we first need to create an outdoors Gazebo world with a robot having a GPS sensor to setup for navigation. For this tutorial we will be using the <a href="https://app.gazebosim.org/OpenRobotics/fuel/models/Sonoma%20Raceway">Sonoma Raceway</a> because its aligned with the real location. A sample <a href="https://github.com/ros-navigation/navigation2_tutorials/tree/rolling/nav2_gps_waypoint_follower_demo/worlds/tb3_sonoma_raceway.sdf.xacro">world</a> has been setup using gazebo's navsat and spherical coordinates plugin, which creates a local tangent plane centered in the set geographic origin and provides latitude, longitude and altitude coordinates for each point in the world:</p>
-<div class="language-xml highlight"><pre><span></span><code><span id="__span-1-1"><span class="cp">&lt;!-- Navsat plugin &gt;</span>
-</span><span id="__span-1-2"><span class="nt">&lt;plugin</span>
-</span><span id="__span-1-3"><span class="w">  </span><span class="na">filename=</span><span class="s">"gz-sim-navsat-system"</span>
-</span><span id="__span-1-4"><span class="w">  </span><span class="na">name=</span><span class="s">"gz::sim::systems::NavSat"</span><span class="nt">&gt;</span>
-</span><span id="__span-1-5"><span class="nt">&lt;/plugin&gt;</span>
+<div class="language-xml highlight"><pre><span></span><code><span id="__span-1-1"><span class="cm">&lt;!-- Navsat plugin &gt;</span>
+</span><span id="__span-1-2"><span class="cm">&lt;plugin</span>
+</span><span id="__span-1-3"><span class="cm">  filename="gz-sim-navsat-system"</span>
+</span><span id="__span-1-4"><span class="cm">  name="gz::sim::systems::NavSat"&gt;</span>
+</span><span id="__span-1-5"><span class="cm">&lt;/plugin&gt;</span>
 </span><span id="__span-1-6">
-</span><span id="__span-1-7">...
+</span><span id="__span-1-7"><span class="cm">...</span>
 </span><span id="__span-1-8">
-</span><span id="__span-1-9"><span class="nt">&lt;spherical_coordinates&gt;</span>
-</span><span id="__span-1-10"><span class="w">  </span><span class="nt">&lt;surface_model&gt;</span>EARTH_WGS84<span class="nt">&lt;/surface_model&gt;</span>
-</span><span id="__span-1-11"><span class="w">  </span><span class="nt">&lt;world_frame_orientation&gt;</span>ENU<span class="nt">&lt;/world_frame_orientation&gt;</span>
-</span><span id="__span-1-12"><span class="w">  </span><span class="nt">&lt;latitude_deg&gt;</span>38.161479<span class="nt">&lt;/latitude_deg&gt;</span>
-</span><span id="__span-1-13"><span class="w">  </span><span class="nt">&lt;longitude_deg&gt;</span>-122.454630<span class="nt">&lt;/longitude_deg&gt;</span>
-</span><span id="__span-1-14"><span class="w">  </span><span class="nt">&lt;elevation&gt;</span>0<span class="nt">&lt;/elevation&gt;</span>
-</span><span id="__span-1-15"><span class="w">  </span><span class="nt">&lt;heading_deg&gt;</span>0<span class="nt">&lt;/heading_deg&gt;</span>
-</span><span id="__span-1-16"><span class="nt">&lt;/spherical_coordinates&gt;</span>
+</span><span id="__span-1-9"><span class="cm">&lt;spherical_coordinates&gt;</span>
+</span><span id="__span-1-10"><span class="cm">  &lt;surface_model&gt;EARTH_WGS84&lt;/surface_model&gt;</span>
+</span><span id="__span-1-11"><span class="cm">  &lt;world_frame_orientation&gt;ENU&lt;/world_frame_orientation&gt;</span>
+</span><span id="__span-1-12"><span class="cm">  &lt;latitude_deg&gt;38.161479&lt;/latitude_deg&gt;</span>
+</span><span id="__span-1-13"><span class="cm">  &lt;longitude_deg&gt;-122.454630&lt;/longitude_deg&gt;</span>
+</span><span id="__span-1-14"><span class="cm">  &lt;elevation&gt;0&lt;/elevation&gt;</span>
+</span><span id="__span-1-15"><span class="cm">  &lt;heading_deg&gt;0&lt;/heading_deg&gt;</span>
+</span><span id="__span-1-16"><span class="cm">&lt;/spherical_coordinates&gt;</span>
 </span></code></pre></div>
 <p>To get GPS readings from Gazebo, we also need to modify the xacro and urdf for the turtlebot3 robot. The final files can be found in the  <a href="https://github.com/ros-navigation/nav2_minimal_turtlebot_simulation/blob/main/nav2_minimal_tb3_sim/urdf">nav2_minimal_turtlebot_simulation repo</a>, it outputs <code>NavSatFix</code> messages on the topic <code>/gps/fix</code>.</p>
 <p>The changes that was done in xacro file <code>gz_waffle_gps.sdf.xacro</code> was to include the <code>gps_link</code> that includes the navsat sensor. In addition we create a joint for this link that publishes a static transform w.r.t. <code>base_link</code>.</p>
