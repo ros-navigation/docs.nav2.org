@@ -24,6 +24,7 @@ nav:
   - Profiling in ROS 2 / Nav2: get_profile/get_profile.md
   - 'Docker for Development: Zero to Hero': docker_dev.md
   - Route Server Tools: route_server_tools
+  - Navigating with a Route Corridor: navigation2_with_route_corridor/navigation2_with_route_corridor.md
   - Navigating with Vector Objects: navigation2_with_vector_objects/navigation2_with_vector_objects.md
   - ROSCon UK 2025 - State Estimation for Mobile Robotics Workshop: roscon_uk_2025_state_estimation.md
   - Enhanced Safety for Nav2 using 3Laws Supervisor: using_3laws_supervisor/using_3laws_supervisor.md
